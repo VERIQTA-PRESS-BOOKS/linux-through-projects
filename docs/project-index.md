@@ -4,7 +4,7 @@ Use the chapter listed for your project in the first edition. Start with Chapter
 
 | Project | Chapter | Title |
 | --- | --- | --- |
-| 01 | 3 | Linux User & Access Management System |
+| 01 | 3 | [Linux User & Access Management System](../projects/01-linux-user-and-access-management-system/README.md) |
 | 02 | 4 | Linux Server Security Hardening |
 | 03 | 5 | [Automated Linux Backup & Restore System](../projects/03-automated-linux-backup-and-restore-system/README.md) |
 | 04 | 6 | Linux Storage Management Environment |

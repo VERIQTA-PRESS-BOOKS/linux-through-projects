@@ -11,6 +11,8 @@ fed5972a6f6c0a2d0b138327b6507a05f175d3b8d968809535a7d7287971838c  documentation-
 ecf86a190ecde0c3c67a0165dfb32fc60e8b41762389c9e157502ef26bdf4796  documentation-templates/H-11-root-cause-analysis.md
 6a42f29db3416d7e7b37cffa486cddfeb5aedcb03a3b2dc908274bc853f1e363  documentation-templates/H-12-disaster-recovery-runbook.md
 687ec76af3a331c061bae01da033efdd1da51beb118d15ba14027fbf5780a0f2  documentation-templates/H-13-infrastructure-handover-document.md
+993dc7b0512a7ed22e0a5b15e4248a218dbeef1e37d5a2bd6b4a751d5f13be41  projects/01-linux-user-and-access-management-system/scripts/provision-lab-user.sh
+6a4fe0ce99fb0e622e460b4aa8776b5897eaca32b1bd6a9fc34c8492a4adf86d  projects/01-linux-user-and-access-management-system/tests/test-access.sh
 a7ff51fcd64f24a85a4bced2fe4e7d40016981b776aa6761835a33f2dadbabdf  projects/03-automated-linux-backup-and-restore-system/scripts/backup.sh
 82c099a0d434ab37ca928d438b3799f628c7ba2cb7eaaa324be2eea57dd7fded  projects/03-automated-linux-backup-and-restore-system/scripts/phase-08/backup.sh
 ea2074a5ea491a1785b69d376b9872964afc35a02f4c6341e50bfd8fc7e756c7  projects/03-automated-linux-backup-and-restore-system/scripts/restore.sh
