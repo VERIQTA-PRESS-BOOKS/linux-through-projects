@@ -11,7 +11,7 @@ Use the chapter listed for your project in the first edition. Start with Chapter
 | 05 | 7 | Production-Style Linux Web Server |
 | 06 | 8 | [Linux Server Monitoring Tool](../projects/06-linux-server-monitoring-tool/README.md) |
 | 07 | 9 | Linux Log Analysis & Security Tool |
-| 08 | 10 | Remote Linux Administration Toolkit |
+| 08 | 10 | [Remote Linux Administration Toolkit](../projects/08-remote-linux-administration-toolkit/README.md) |
 | 09 | 11 | Linux Service Reliability Project |
 | 10 | 12 | Linux System Administration CLI |
 | 11 | 13 | Production LEMP Web Application Platform |
