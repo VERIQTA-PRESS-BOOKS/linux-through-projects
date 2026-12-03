@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+set -u
+
+failures=0
+
+check() {
+    local description="$1"
+    shift
+
+    if "$@" >/dev/null 2>&1; then
+        printf '[PASS] %s\n' "$description"
+    else
+        printf '[FAIL] %s\n' "$description"
+        failures=$((failures + 1))
+    fi
+}
+
+check \
+  "SSH configuration valid" \
+  /usr/sbin/sshd -t
+
+check \
+  "UFW active" \
+  /usr/bin/bash -o pipefail -c \
+  "LC_ALL=C /usr/sbin/ufw status | grep -x 'Status: active'"
+
+check \
+  "auditd active" \
+  /usr/bin/systemctl is-active --quiet auditd
+
+check \
+  "rsyslog active" \
+  /usr/bin/systemctl is-active --quiet rsyslog
+
+check \
+  "AppArmor loaded" \
+  /usr/sbin/aa-status
+
+echo
+echo "Failures: ${failures}"
+
+exit "${failures}"

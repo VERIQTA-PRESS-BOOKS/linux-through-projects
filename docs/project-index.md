@@ -5,7 +5,7 @@ Use the chapter listed for your project in the first edition. Start with Chapter
 | Project | Chapter | Title |
 | --- | --- | --- |
 | 01 | 3 | [Linux User & Access Management System](../projects/01-linux-user-and-access-management-system/README.md) |
-| 02 | 4 | Linux Server Security Hardening |
+| 02 | 4 | [Linux Server Security Hardening](../projects/02-linux-server-security-hardening/README.md) |
 | 03 | 5 | [Automated Linux Backup & Restore System](../projects/03-automated-linux-backup-and-restore-system/README.md) |
 | 04 | 6 | [Linux Storage Management Environment](../projects/04-linux-storage-management-environment/README.md) |
 | 05 | 7 | [Production-Style Linux Web Server](../projects/05-production-style-linux-web-server/README.md) |
@@ -26,10 +26,10 @@ Use the chapter listed for your project in the first edition. Start with Chapter
 | 20 | 22 | [Linux Incident Response Environment](../projects/20-linux-incident-response-environment/README.md) |
 | 21 | 23 | [Enterprise High-Availability Linux Infrastructure](../projects/21-enterprise-high-availability-linux-infrastructure/README.md) |
 | 22 | 24 | [Production Kubernetes Infrastructure on Linux](../projects/22-production-kubernetes-infrastructure-on-linux/README.md) |
-| 23 | 25 | Enterprise Linux Identity & Access Platform |
+| 23 | 25 | [Enterprise Linux Identity & Access Platform](../projects/23-enterprise-linux-identity-and-access-platform/README.md) |
 | 24 | 26 | [Linux Observability Platform](../projects/24-linux-observability-platform/README.md) |
 | 25 | 27 | [Enterprise Linux Disaster Recovery Architecture](../projects/25-enterprise-linux-disaster-recovery-architecture/README.md) |
-| 26 | 28 | Zero-Trust Linux Infrastructure |
+| 26 | 28 | [Zero-Trust Linux Infrastructure](../projects/26-zero-trust-linux-infrastructure/README.md) |
 | 27 | 29 | [Enterprise Linux Automation Platform](../projects/27-enterprise-linux-automation-platform/README.md) |
 | 28 | 30 | [Linux Performance Engineering Platform](../projects/28-linux-performance-engineering-platform/README.md) |
 | 29 | 31 | [Production Linux Incident Simulation](../projects/29-production-linux-incident-simulation/README.md) |
