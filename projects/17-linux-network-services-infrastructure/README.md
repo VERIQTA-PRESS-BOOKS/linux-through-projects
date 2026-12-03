@@ -1,6 +1,6 @@
 # Project 17 · Linux Network Services Infrastructure
 
-First edition, Chapter 19. Prepare the five isolated Ubuntu guests and verify the management and lab adapters. Keep DHCP on the project’s isolated broadcast domain.
+Use these files with Chapter 19. Prepare the five isolated Ubuntu guests and verify the management and lab adapters. Keep DHCP on the project’s isolated broadcast domain.
 
 | Book step | Download | Target host or path |
 | --- | --- | --- |
@@ -9,4 +9,4 @@ First edition, Chapter 19. Prepare the five isolated Ubuntu guests and verify th
 
 Use the book for setup, expected outcomes, recovery and cleanup. Copy only the file named at the current step.
 
-The server validator reported 14 passes in the five-guest run. The client validator passed with the actual lab interface supplied. Use the chapter to identify your interface and repeat the verification after recovery.
+Identify the actual client interface before running the client validator. Repeat the server and client checks after recovery.

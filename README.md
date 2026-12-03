@@ -1,14 +1,9 @@
 # Linux Through Projects
 
-Official companion repository for the first edition by Ann Ogechi Felix, published by VERIQTA Press.
+Official companion to *Linux Through Projects* by Ann Ogechi Felix, published by VERIQTA Press.
 
-Use the book to work through each project in order. Use the companion files at the chapter steps that identify them. Each project README will map its files to the chapter, lab host, destination and verification step.
+Use the [project index](docs/project-index.md) to locate the corresponding chapter. Follow the chapter in order and use each companion file at the step that names it.
 
 - [Prepare your lab](docs/getting-started.md)
-- [Find your project and chapter](docs/project-index.md)
-- [Document a project in your own GitHub repository](docs/portfolio.md)
+- [Project 01 files](projects/01-linux-user-and-access-management-system/README.md)
 - [Engineering documentation templates](documentation-templates/README.md)
-- [Verify companion downloads](validation/README.md)
-- [Report a problem](CONTRIBUTING.md)
-
-Project files are being prepared and validated for the first edition.

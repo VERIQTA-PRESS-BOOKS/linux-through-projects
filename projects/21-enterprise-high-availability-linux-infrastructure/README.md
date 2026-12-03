@@ -1,6 +1,6 @@
 # Project 21 · Enterprise High-Availability Linux Infrastructure
 
-First edition, Chapter 23. Prepare the isolated Ubuntu lab and identify where the VIP, frontend and backend checks are permitted. Keep the host roles and execution context specified in the chapter.
+Use these files with Chapter 23. Prepare the isolated Ubuntu lab and identify where the VIP, frontend and backend checks are permitted. Keep the host roles and execution context specified in the chapter.
 
 | Book step | Download | Lab destination |
 | --- | --- | --- |
@@ -8,4 +8,4 @@ First edition, Chapter 23. Prepare the isolated Ubuntu lab and identify where th
 | 14.3 Create cluster-health.sh | [cluster-health.sh](scripts/cluster-health.sh) | `~/enterprise-ha-linux/scripts/cluster-health.sh` |
 | 16.4 Continuous request test | [failover-test.sh](scripts/failover-test.sh) | `~/enterprise-ha-linux/scripts/failover-test.sh` |
 
-The readiness script passed against the live load balancer. The cluster health and failover tests ran with hosted lab addresses substituted. The health script distinguished healthy, degraded and unavailable service. Keep your own checkpoints for recovery and cleanup.
+Compare the health results before, during, and after failover. Verify the client-visible service after recovery.

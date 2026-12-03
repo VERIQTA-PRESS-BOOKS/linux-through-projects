@@ -1,6 +1,6 @@
 # Project Index
 
-Use the chapter listed for your project in the first edition. Start with Chapters 1 and 2 for laboratory preparation and the project workflow.
+Use the chapter listed for your project. Start with Chapters 1 and 2 for laboratory preparation and the project workflow.
 
 | Project | Chapter | Title |
 | --- | --- | --- |

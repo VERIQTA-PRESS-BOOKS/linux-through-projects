@@ -1,6 +1,6 @@
 # Project 09 · Linux Service Reliability Project
 
-First edition, Chapter 11. Prepare the isolated Ubuntu Server lab and follow Chapter 11 to create the service accounts and directories before copying files. Keep the API bound to loopback and use the chapter’s Nginx routing. Run failure exercises only in the lab.
+Use these files with Chapter 11. Prepare the isolated Ubuntu Server lab and follow Chapter 11 to create the service accounts and directories before copying files. Keep the API bound to loopback and use the chapter’s Nginx routing. Run failure exercises only in the lab.
 
 | Book step | Download | Destination on the lab host |
 | --- | --- | --- |
@@ -18,4 +18,4 @@ First edition, Chapter 11. Prepare the isolated Ubuntu Server lab and follow Cha
 
 Use the chapter’s setup and verification instructions before running a file. Copy, configure and execute only the listings for your current step.
 
-The exact listings were used in the integrated Ubuntu lab. The verification scripts ran against the deployed services, and a persistent hosted run checked startup after reboot. For the environment files, use the permissions and values specified in the chapter and retain loopback binding. Follow the book for worker dependencies, failure checks and cleanup.
+Keep the API bound to loopback and apply the environment-file permissions from the chapter. Repeat the service checks after reboot.

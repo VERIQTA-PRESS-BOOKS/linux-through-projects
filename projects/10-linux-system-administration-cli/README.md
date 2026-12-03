@@ -1,6 +1,6 @@
 # Project 10 · Linux System Administration CLI
 
-First edition, Chapter 12. Build the CLI phase by phase in an isolated Ubuntu Server 24.04 LTS guest. These downloads are the completed assembly of the chapter files. Use them to compare your work after completing the applicable phases.
+Use these files with Chapter 12. Build the CLI phase by phase in an isolated Ubuntu Server 24.04 LTS guest. These downloads are the completed assembly of the chapter files. Use them to compare your work after completing the applicable phases.
 
 | Book steps | Download | Lab path under the project workspace |
 | --- | --- | --- |
@@ -15,4 +15,4 @@ First edition, Chapter 12. Build the CLI phase by phase in an isolated Ubuntu Se
 
 Keep the directory layout intact under `~/linux-system-administration-cli` when testing the assembled files. Follow the chapter to install the user configuration and select the intended account. Use the chapter’s cleanup steps after testing any system-wide symlink or temporary test unit.
 
-The exact assembly ran on Ubuntu 24.04.5 LTS x86_64. The CLI suite reported 17 passes. Health classification, invalid configuration, missing files, and the temporary system-wide symlink were also exercised. The chapter explains how to reproduce the individual checks and record your results.
+Run the test suite. Compare the output for valid commands, missing files, and invalid configuration with the checks in Chapter 12.

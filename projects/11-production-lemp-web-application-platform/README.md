@@ -1,6 +1,6 @@
 # Project 11 · Production LEMP Web Application Platform
 
-First edition, Chapter 13. Prepare the Ubuntu Server 24.04 LTS guest before configuring Nginx, PHP-FPM and MariaDB. Relative destinations are under `~/production-lemp-platform`. Follow the chapter’s file ownership and permission steps.
+Use these files with Chapter 13. Prepare the Ubuntu Server 24.04 LTS guest before configuring Nginx, PHP-FPM and MariaDB. Relative destinations are under `~/production-lemp-platform`. Follow the chapter’s file ownership and permission steps.
 
 | Book step | Download | Lab destination |
 | --- | --- | --- |
@@ -18,4 +18,4 @@ First edition, Chapter 13. Prepare the Ubuntu Server 24.04 LTS guest before conf
 
 Start with the HTTP configuration. Replace it with the HTTPS version when the chapter directs you to enable HTTPS. Generate the lab certificates and database credentials using the book. The environment example contains a value to replace. Keep the populated file and private keys out of Git.
 
-The listed files match the Ubuntu lab archive. The live checks covered deployment, HTTP and trusted HTTPS, application and database health, firewall behavior, and cleanup. Follow the chapter’s SQL and certificate commands at their original steps.
+Use the chapter’s SQL and certificate steps. Verify trusted HTTPS, application and database health, then follow the cleanup sequence.

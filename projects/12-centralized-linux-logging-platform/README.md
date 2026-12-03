@@ -1,6 +1,6 @@
 # Project 12 · Centralized Linux Logging Platform
 
-First edition, Chapter 14. Use the four isolated Ubuntu Server guests named in the chapter. Set up name resolution for `log01` before enabling source forwarding. Keep TCP 514 within the private lab network.
+Use these files with Chapter 14. Use the four isolated Ubuntu Server guests named in the chapter. Set up name resolution for `log01` before enabling source forwarding. Keep TCP 514 within the private lab network.
 
 | Book step | Download | Host | Destination |
 | --- | --- | --- | --- |
@@ -19,4 +19,4 @@ First edition, Chapter 14. Use the four isolated Ubuntu Server guests named in t
 
 Use the chapter’s checks before reloading rsyslog or enabling the timers. Confirm that each source sends a distinct heartbeat, that the collector sorts logs by host, and that local logging continues after cleanup.
 
-Four-host validation covered automatic heartbeat delivery, hostname change and recovery, the disk-space exercise, and cleanup. Filtering, application file input, and rotation were checked separately in disposable Ubuntu fixtures. The project README and book identify when each file is used.
+Check heartbeat delivery from each source and repeat the checks after the hostname and disk-space exercises. Verify that filtering and rotation behave as described in the chapter.

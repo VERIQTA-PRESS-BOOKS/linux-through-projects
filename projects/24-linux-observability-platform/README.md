@@ -1,6 +1,6 @@
 # Project 24 · Linux Observability Platform
 
-First edition, Chapter 26. Complete the chapter’s isolated five-host setup, collection configuration and service checks. Run these files from the project workspace on the host listed.
+Use these files with Chapter 26. Complete the chapter’s isolated five-host setup, collection configuration and service checks. Run these files from the project workspace on the host listed.
 
 | Book step | Download | Lab destination |
 | --- | --- | --- |
@@ -8,4 +8,4 @@ First edition, Chapter 26. Complete the chapter’s isolated five-host setup, co
 | 14.2 Validate configuration script | [validate-config.sh](scripts/validate-config.sh) | `OBS01 · scripts/validate-config.sh` |
 | 14.3 Evidence collector | [collect-evidence.sh](scripts/collect-evidence.sh) | `ADMIN01 · scripts/collect-evidence.sh` |
 
-The health script detected the exporter outage and passed after recovery. The configuration validator exited successfully on OBS01. The evidence collector wrote seven nonempty files from ADMIN01 with hosted addresses supplied. Sanitize evidence before sharing it.
+Repeat the health check after recovery. Confirm that the collector produced nonempty files and remove sensitive details before sharing results.

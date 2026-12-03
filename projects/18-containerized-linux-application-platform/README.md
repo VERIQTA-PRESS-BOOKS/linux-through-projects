@@ -1,6 +1,6 @@
 # Project 18 · Containerized Linux Application Platform
 
-First edition, Chapter 20. Build the chapter’s Compose workspace, application files, and environment configuration before running these helpers. Run them from the project context specified in the book.
+Use these files with Chapter 20. Build the chapter’s Compose workspace, application files, and environment configuration before running these helpers. Run them from the project context specified in the book.
 
 | Book step | Download | Target host or path |
 | --- | --- | --- |
@@ -10,4 +10,4 @@ First edition, Chapter 20. Build the chapter’s Compose workspace, application 
 
 Use the book for setup, expected outcomes, recovery and cleanup. Copy only the file named at the current step.
 
-The deployed services became healthy, the health checker reported nine passes, and the database backup restored all four seed records in a separate test database. The runtime checks were performed in stages.
+Check service health, then restore the backup into a separate test database and verify the seeded records.
