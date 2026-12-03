@@ -1,0 +1,26 @@
+[Unit]
+Description=VERIQTA Background Worker
+After=veriqta-api.service
+Wants=veriqta-api.service
+
+[Service]
+Type=simple
+User=veriqta-worker
+Group=veriqta-worker
+
+WorkingDirectory=/opt/veriqta-worker
+EnvironmentFile=/etc/default/veriqta-worker
+
+ExecStart=/opt/veriqta-worker/worker.sh
+
+Restart=on-failure
+RestartSec=5s
+
+StandardOutput=journal
+StandardError=journal
+
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

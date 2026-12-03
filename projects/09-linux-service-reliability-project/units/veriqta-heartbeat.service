@@ -1,0 +1,23 @@
+[Unit]
+Description=VERIQTA Heartbeat Service
+
+[Service]
+Type=simple
+User=veriqta-heartbeat
+Group=veriqta-heartbeat
+
+EnvironmentFile=/etc/default/veriqta-heartbeat
+
+ExecStart=/opt/veriqta-heartbeat/heartbeat.sh
+
+Restart=on-failure
+RestartSec=3s
+
+StandardOutput=journal
+StandardError=journal
+
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

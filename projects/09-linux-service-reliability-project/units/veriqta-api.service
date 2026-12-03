@@ -1,0 +1,26 @@
+[Unit]
+Description=VERIQTA Training API Service
+Documentation=file:/opt/veriqta-api/
+After=network.target
+
+[Service]
+Type=simple
+User=veriqta-api
+Group=veriqta-api
+
+WorkingDirectory=/opt/veriqta-api
+EnvironmentFile=/etc/default/veriqta-api
+
+ExecStart=/usr/bin/python3 /opt/veriqta-api/app.py
+
+Restart=on-failure
+RestartSec=3s
+
+StandardOutput=journal
+StandardError=journal
+
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -10,9 +10,9 @@ Use the chapter listed for your project in the first edition. Start with Chapter
 | 04 | 6 | Linux Storage Management Environment |
 | 05 | 7 | Production-Style Linux Web Server |
 | 06 | 8 | [Linux Server Monitoring Tool](../projects/06-linux-server-monitoring-tool/README.md) |
-| 07 | 9 | Linux Log Analysis & Security Tool |
+| 07 | 9 | [Linux Log Analysis & Security Tool](../projects/07-linux-log-analysis-and-security-tool/README.md) |
 | 08 | 10 | [Remote Linux Administration Toolkit](../projects/08-remote-linux-administration-toolkit/README.md) |
-| 09 | 11 | Linux Service Reliability Project |
+| 09 | 11 | [Linux Service Reliability Project](../projects/09-linux-service-reliability-project/README.md) |
 | 10 | 12 | [Linux System Administration CLI](../projects/10-linux-system-administration-cli/README.md) |
 | 11 | 13 | [Production LEMP Web Application Platform](../projects/11-production-lemp-web-application-platform/README.md) |
 | 12 | 14 | [Centralized Linux Logging Platform](../projects/12-centralized-linux-logging-platform/README.md) |
