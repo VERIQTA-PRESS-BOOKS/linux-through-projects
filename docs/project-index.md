@@ -18,10 +18,10 @@ Use the chapter listed for your project in the first edition. Start with Chapter
 | 12 | 14 | Centralized Linux Logging Platform |
 | 13 | 15 | Automated Linux Configuration Management Platform |
 | 14 | 16 | Highly Available Linux Web Platform |
-| 15 | 17 | Linux Security Monitoring Platform |
+| 15 | 17 | [Linux Security Monitoring Platform](../projects/15-linux-security-monitoring-platform/README.md) |
 | 16 | 18 | [Linux Disaster Recovery Platform](../projects/16-linux-disaster-recovery-platform/README.md) |
-| 17 | 19 | Linux Network Services Infrastructure |
-| 18 | 20 | Containerized Linux Application Platform |
+| 17 | 19 | [Linux Network Services Infrastructure](../projects/17-linux-network-services-infrastructure/README.md) |
+| 18 | 20 | [Containerized Linux Application Platform](../projects/18-containerized-linux-application-platform/README.md) |
 | 19 | 21 | Linux CI/CD Deployment Server |
 | 20 | 22 | Linux Incident Response Environment |
 | 21 | 23 | Enterprise High-Availability Linux Infrastructure |

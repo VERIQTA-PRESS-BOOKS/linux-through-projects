@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+
+set -u
+set -o pipefail
+
+DNS_SERVER="192.168.50.10"
+WEB_IP="192.168.50.20"
+WEB_NAME="web01.lab.veriqta.test"
+
+LAB_INTERFACE="${LAB_INTERFACE:-enp0s8}"
+
+failures=0
+
+check() {
+    local description="$1"
+    shift
+
+    if "$@" >/dev/null 2>&1; then
+        echo "PASS: $description"
+    else
+        echo "FAIL: $description"
+        failures=$((failures + 1))
+    fi
+}
+
+if ip -o -4 addr show dev "$LAB_INTERFACE" |
+    awk '{ split($4, cidr, "/"); if (cidr[1] ~ /^192[.]168[.]50[.][0-9]+$/ && cidr[2] == "24") found=1 }
+         END { exit !found }'
+then
+    echo "PASS: $LAB_INTERFACE has a lab IPv4 address"
+else
+    echo "FAIL: $LAB_INTERFACE has no 192.168.50.0/24 address"
+    failures=$((failures + 1))
+fi
+
+resolved="$(
+    dig +time=2 +tries=1 +short @"$DNS_SERVER" "$WEB_NAME" A \
+    | tail -n 1
+)"
+
+if [[ "$resolved" == "$WEB_IP" ]]; then
+    echo "PASS: DNS answer is $WEB_IP"
+else
+    echo "FAIL: DNS returned ${resolved:-NO_ANSWER}"
+    failures=$((failures + 1))
+fi
+
+check \
+    "web service reachable by IP" \
+    curl --max-time 5 --fail --silent --show-error \
+    "http://${WEB_IP}/"
+
+check \
+    "web service reachable by DNS name" \
+    curl --max-time 5 --fail --silent --show-error \
+    "http://${WEB_NAME}/"
+
+if (( failures > 0 )); then
+    echo "NETWORK VALIDATION FAILED"
+    exit 1
+fi
+
+echo "NETWORK VALIDATION PASSED"

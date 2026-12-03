@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+
+set -Eeuo pipefail
+umask 027
+
+EXPECTED="/var/lib/veriqta-security/expected-tcp-ports.txt"
+LOG="/var/log/veriqta-listener-monitor.log"
+
+tmp_expected="$(mktemp)"
+tmp_current="$(mktemp)"
+
+trap 'rm -f "$tmp_expected" "$tmp_current"' EXIT
+
+export LC_ALL=C
+awk '!/^[[:space:]]*(#|$)/ {print $1}' "$EXPECTED" \
+  | sort -u > "$tmp_expected"
+
+ss -H -lnt \
+  | awk '{print $4}' \
+  | awk '
+      {
+          n=split($0,a,":")
+          print a[n]
+      }
+    ' \
+  | awk '/^[0-9]+$/' \
+  | sort -u > "$tmp_current"
+
+unexpected="$(
+    comm -13 "$tmp_expected" "$tmp_current"
+)"
+
+{
+    echo "=== $(date --iso-8601=seconds) ==="
+
+    if [[ -n "$unexpected" ]]; then
+        echo "ALERT: unexpected listening TCP ports"
+        printf '%s\n' "$unexpected"
+    else
+        echo "OK: no unexpected TCP listeners"
+    fi
+} >> "$LOG"
+
+if [[ -n "$unexpected" ]]; then
+    exit 2
+fi
+
+exit 0
