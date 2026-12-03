@@ -1,0 +1,21 @@
+[Unit]
+Description=VERIQTA DR Demonstration Application
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=veriqta-app
+Group=veriqta-app
+EnvironmentFile=/etc/veriqta-app.env
+WorkingDirectory=/srv/veriqta-app
+ExecStart=/srv/veriqta-app/venv/bin/python /srv/veriqta-app/app.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/srv/veriqta-app
+
+[Install]
+WantedBy=multi-user.target

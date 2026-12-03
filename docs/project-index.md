@@ -28,9 +28,9 @@ Use the chapter listed for your project in the first edition. Start with Chapter
 | 22 | 24 | [Production Kubernetes Infrastructure on Linux](../projects/22-production-kubernetes-infrastructure-on-linux/README.md) |
 | 23 | 25 | Enterprise Linux Identity & Access Platform |
 | 24 | 26 | Linux Observability Platform |
-| 25 | 27 | Enterprise Linux Disaster Recovery Architecture |
+| 25 | 27 | [Enterprise Linux Disaster Recovery Architecture](../projects/25-enterprise-linux-disaster-recovery-architecture/README.md) |
 | 26 | 28 | Zero-Trust Linux Infrastructure |
 | 27 | 29 | Enterprise Linux Automation Platform |
 | 28 | 30 | [Linux Performance Engineering Platform](../projects/28-linux-performance-engineering-platform/README.md) |
-| 29 | 31 | Production Linux Incident Simulation |
+| 29 | 31 | [Production Linux Incident Simulation](../projects/29-production-linux-incident-simulation/README.md) |
 | 30 | 32 | [Enterprise Linux Infrastructure Architecture](../projects/30-enterprise-linux-infrastructure-architecture/README.md) |
