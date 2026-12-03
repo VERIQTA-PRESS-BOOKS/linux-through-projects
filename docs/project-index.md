@@ -31,6 +31,6 @@ Use the chapter listed for your project in the first edition. Start with Chapter
 | 25 | 27 | Enterprise Linux Disaster Recovery Architecture |
 | 26 | 28 | Zero-Trust Linux Infrastructure |
 | 27 | 29 | Enterprise Linux Automation Platform |
-| 28 | 30 | Linux Performance Engineering Platform |
+| 28 | 30 | [Linux Performance Engineering Platform](../projects/28-linux-performance-engineering-platform/README.md) |
 | 29 | 31 | Production Linux Incident Simulation |
 | 30 | 32 | [Enterprise Linux Infrastructure Architecture](../projects/30-enterprise-linux-infrastructure-architecture/README.md) |
