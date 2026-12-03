@@ -19,7 +19,7 @@ Use the chapter listed for your project in the first edition. Start with Chapter
 | 13 | 15 | Automated Linux Configuration Management Platform |
 | 14 | 16 | Highly Available Linux Web Platform |
 | 15 | 17 | Linux Security Monitoring Platform |
-| 16 | 18 | Linux Disaster Recovery Platform |
+| 16 | 18 | [Linux Disaster Recovery Platform](../projects/16-linux-disaster-recovery-platform/README.md) |
 | 17 | 19 | Linux Network Services Infrastructure |
 | 18 | 20 | Containerized Linux Application Platform |
 | 19 | 21 | Linux CI/CD Deployment Server |
