@@ -23,7 +23,7 @@ Use the chapter listed for your project in the first edition. Start with Chapter
 | 17 | 19 | [Linux Network Services Infrastructure](../projects/17-linux-network-services-infrastructure/README.md) |
 | 18 | 20 | [Containerized Linux Application Platform](../projects/18-containerized-linux-application-platform/README.md) |
 | 19 | 21 | [Linux CI/CD Deployment Server](../projects/19-linux-ci-cd-deployment-server/README.md) |
-| 20 | 22 | Linux Incident Response Environment |
+| 20 | 22 | [Linux Incident Response Environment](../projects/20-linux-incident-response-environment/README.md) |
 | 21 | 23 | [Enterprise High-Availability Linux Infrastructure](../projects/21-enterprise-high-availability-linux-infrastructure/README.md) |
 | 22 | 24 | [Production Kubernetes Infrastructure on Linux](../projects/22-production-kubernetes-infrastructure-on-linux/README.md) |
 | 23 | 25 | Enterprise Linux Identity & Access Platform |
