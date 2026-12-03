@@ -25,7 +25,7 @@ Use the chapter listed for your project in the first edition. Start with Chapter
 | 19 | 21 | Linux CI/CD Deployment Server |
 | 20 | 22 | Linux Incident Response Environment |
 | 21 | 23 | Enterprise High-Availability Linux Infrastructure |
-| 22 | 24 | Production Kubernetes Infrastructure on Linux |
+| 22 | 24 | [Production Kubernetes Infrastructure on Linux](../projects/22-production-kubernetes-infrastructure-on-linux/README.md) |
 | 23 | 25 | Enterprise Linux Identity & Access Platform |
 | 24 | 26 | Linux Observability Platform |
 | 25 | 27 | Enterprise Linux Disaster Recovery Architecture |
@@ -33,4 +33,4 @@ Use the chapter listed for your project in the first edition. Start with Chapter
 | 27 | 29 | Enterprise Linux Automation Platform |
 | 28 | 30 | Linux Performance Engineering Platform |
 | 29 | 31 | Production Linux Incident Simulation |
-| 30 | 32 | Enterprise Linux Infrastructure Architecture |
+| 30 | 32 | [Enterprise Linux Infrastructure Architecture](../projects/30-enterprise-linux-infrastructure-architecture/README.md) |

@@ -1,0 +1,5 @@
+# Project 22 · Production Kubernetes Infrastructure on Linux
+
+First edition, Chapter 24. Use the [lab architecture](diagrams/lab-architecture.svg) to trace an HTTP request from the administration host through the worker NodePort, NGINX Gateway Fabric, the HTTPRoute, the Service and the application pods.
+
+Use the chapter to prepare the control plane and workers, install the documented dependencies, configure the Gateway and verify both routing and policy. Use the worker address and port discovered in your lab. Record the client response and clean up as directed in the chapter.
