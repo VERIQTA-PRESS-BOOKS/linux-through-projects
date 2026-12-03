@@ -6,10 +6,10 @@ Use the chapter listed for your project in the first edition. Start with Chapter
 | --- | --- | --- |
 | 01 | 3 | Linux User & Access Management System |
 | 02 | 4 | Linux Server Security Hardening |
-| 03 | 5 | Automated Linux Backup & Restore System |
+| 03 | 5 | [Automated Linux Backup & Restore System](../projects/03-automated-linux-backup-and-restore-system/README.md) |
 | 04 | 6 | Linux Storage Management Environment |
 | 05 | 7 | Production-Style Linux Web Server |
-| 06 | 8 | Linux Server Monitoring Tool |
+| 06 | 8 | [Linux Server Monitoring Tool](../projects/06-linux-server-monitoring-tool/README.md) |
 | 07 | 9 | Linux Log Analysis & Security Tool |
 | 08 | 10 | Remote Linux Administration Toolkit |
 | 09 | 11 | Linux Service Reliability Project |
