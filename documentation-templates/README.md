@@ -1,6 +1,12 @@
 # Engineering Documentation Templates
 
-Use these blank templates with Appendix H.
+Use these worksheets with Appendix H to document the lab you build. The blank spaces are fields for your observations and decisions.
+
+1. Open the template you need and copy it into your own project repository, such as under `docs/`.
+2. Fill in the fields with details from your lab. Mark a field “Not applicable” with a short reason when it does not apply.
+3. Link to the completed record from your own project README. Keep credentials and private evidence out of the public copy.
+
+Start with the [guide to drawing your lab](../docs/draw-your-lab.md).
 
 - [H.1 Project Requirements Document](H-01-project-requirements-document.md)
 - [H.2 Infrastructure Inventory](H-02-infrastructure-inventory.md)

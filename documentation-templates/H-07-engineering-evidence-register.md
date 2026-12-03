@@ -1,6 +1,6 @@
 # Engineering Evidence Register
 
-Copy the relevant template into your project documentation. Replace every bracketed field with actual information or mark it Not applicable with a reason. Use the following common header for every record. Identifiers below are suggested local conventions, not claims about existing companion repository filenames.
+Copy this worksheet into your own project documentation. Fill each blank with information from your lab or write “Not applicable” and give a short reason.
 
 | Field | Value |
 |---|---|

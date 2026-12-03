@@ -1,8 +1,12 @@
-# Verify companion downloads
+# Check that a download arrived intact
 
-Run the checksum check from the repository root after cloning or extracting the complete repository. Use the checksum file from the same revision as the files you downloaded.
+A SHA-256 checksum is a fingerprint of a file’s contents. Comparing it with the value in [SHA256SUMS](SHA256SUMS) is an optional way to check whether your downloaded copy matches the repository file. You can start a project directly from its README.
 
-On Ubuntu or another system with GNU Coreutils:
+## If you downloaded the whole repository
+
+Open a terminal in the extracted repository folder, where you can see `README.md` and `validation/`. Use the checksum list from that same download.
+
+On Ubuntu:
 
 ```bash
 sha256sum --check validation/SHA256SUMS
@@ -14,6 +18,8 @@ On macOS:
 shasum -a 256 --check validation/SHA256SUMS
 ```
 
-Each listed file should report `OK`. If a file is missing or differs, check the repository revision and download it again before using it. The checksum confirms the file contents. The project README explains the scope of the corresponding runtime evidence.
+Each listed file should report `OK`.
 
-Follow the book for host setup, execution, expected results, failure recovery and cleanup.
+## If you downloaded one file
+
+Run `sha256sum filename` on Ubuntu or `shasum -a 256 filename` on macOS, replacing `filename` with your downloaded file’s name. Find that file’s repository path in [SHA256SUMS](SHA256SUMS) and compare the first value on each line. If they differ, download the file again from the same repository revision before using it. Use the chapter’s own verification steps to check the behavior of your lab.

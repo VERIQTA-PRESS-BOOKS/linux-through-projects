@@ -1,16 +1,9 @@
-# Prepare your lab and find your files
+# Start your project
 
-1. Complete Chapters 1 and 2. Identify the guest, account and terminal each step uses. Select the operating system and topology required by the project.
-2. Find the chapter in the [project index](project-index.md). Open the linked project README for its available files. A title without a project link currently has no downloads listed.
-3. Open the file and select **Raw** or GitHub’s download control for a single file. To get all the available files, use **Code → Download ZIP**, or clone the repository with Git if you have access.
+1. Open the [project index](project-index.md), select the project you’re building, and open the corresponding chapter in *Linux Through Projects*.
+2. Prepare the hosts, accounts, private networks, and recovery points described in the chapter. Check which host and terminal each step uses.
+3. Follow the chapter in order. When you reach a step listed in the project README, open its linked file and select **Raw** to view or save the file. Place it at the listed destination on the intended lab host. Review its contents and use the book’s permissions and run command. You can also download the whole repository from GitHub using **Code → Download ZIP**.
+4. Record what you expected, what you observed, and how you verified it. [Draw your lab architecture](draw-your-lab.md) and link to it from your own project README. Use the [templates](../documentation-templates/README.md) for longer records.
+5. Complete the chapter’s recovery and cleanup steps. Keep keys, credentials, and unredacted logs out of public repositories.
 
-   ```bash
-   git clone https://github.com/VERIQTA-PRESS-BOOKS/linux-through-projects.git
-   cd linux-through-projects
-   git rev-parse HEAD
-   ```
-
-4. Confirm guest access, network isolation and a recovery point before changing networking, authentication, firewalls or disks. Verify the [file checksums](../validation/README.md) if you downloaded the complete repository.
-5. Copy the file to the lab host and path shown in the project README. Review it first. Use the chapter to determine when to run it, which permissions it needs, and what result to expect. For example, Project 03 uses the Phase 8 starter and Phase 9 replacement at the same lab path.
-6. Record expected and observed results. Use your own [portfolio repository](portfolio.md) for sanitized evidence. Keep credentials, private keys and unredacted evidence out of Git.
-7. Follow the chapter’s verification, recovery and cleanup steps inside the lab.
+If you want to confirm that a download arrived intact, use the [optional checksum instructions](../validation/README.md).

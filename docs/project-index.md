@@ -1,6 +1,6 @@
 # Project Index
 
-Use the chapter listed for your project. Start with Chapters 1 and 2 for laboratory preparation and the project workflow.
+Use the chapter listed for your project. Start with Chapters 1 and 2 for laboratory preparation and the project workflow. See [how to use the downloads](getting-started.md) and [draw your own lab architecture](draw-your-lab.md).
 
 | Project | Chapter | Title |
 | --- | --- | --- |
