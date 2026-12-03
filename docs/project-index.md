@@ -7,8 +7,8 @@ Use the chapter listed for your project in the first edition. Start with Chapter
 | 01 | 3 | [Linux User & Access Management System](../projects/01-linux-user-and-access-management-system/README.md) |
 | 02 | 4 | Linux Server Security Hardening |
 | 03 | 5 | [Automated Linux Backup & Restore System](../projects/03-automated-linux-backup-and-restore-system/README.md) |
-| 04 | 6 | Linux Storage Management Environment |
-| 05 | 7 | Production-Style Linux Web Server |
+| 04 | 6 | [Linux Storage Management Environment](../projects/04-linux-storage-management-environment/README.md) |
+| 05 | 7 | [Production-Style Linux Web Server](../projects/05-production-style-linux-web-server/README.md) |
 | 06 | 8 | [Linux Server Monitoring Tool](../projects/06-linux-server-monitoring-tool/README.md) |
 | 07 | 9 | [Linux Log Analysis & Security Tool](../projects/07-linux-log-analysis-and-security-tool/README.md) |
 | 08 | 10 | [Remote Linux Administration Toolkit](../projects/08-remote-linux-administration-toolkit/README.md) |

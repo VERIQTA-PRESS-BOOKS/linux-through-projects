@@ -17,6 +17,10 @@ a7ff51fcd64f24a85a4bced2fe4e7d40016981b776aa6761835a33f2dadbabdf  projects/03-au
 82c099a0d434ab37ca928d438b3799f628c7ba2cb7eaaa324be2eea57dd7fded  projects/03-automated-linux-backup-and-restore-system/scripts/phase-08/backup.sh
 ea2074a5ea491a1785b69d376b9872964afc35a02f4c6341e50bfd8fc7e756c7  projects/03-automated-linux-backup-and-restore-system/scripts/restore.sh
 a3cd340fa527102301ba35969d2e2cfc7f4423d54b2e0755b416d1265357cd91  projects/03-automated-linux-backup-and-restore-system/tests/test-backup.sh
+f32e41761a9eb4203588500d56e7e00f9e3cf7125e89e135c0241e95f3b461a4  projects/04-linux-storage-management-environment/scripts/storage-health.sh
+cfaf5b16ef2fe152ce8b1c2dbb923813e43687c8645b4ed1243043b00cf0e255  projects/04-linux-storage-management-environment/tests/storage-validation.sh
+a20e57c989a101a2491f798873ef1d36d19716701f6263fc8ddefdb8b211a33b  projects/05-production-style-linux-web-server/scripts/web-health.sh
+331b2e53644f4fd2f563d93c7876dcc929088f277d51c38d6c2f58fa7b5dcb1b  projects/05-production-style-linux-web-server/tests/web-validation.sh
 df527c918e1c73bd64e3dad132dbe33adbfea1f06e2b1c4838077a0ca1c25477  projects/06-linux-server-monitoring-tool/scripts/health-report.sh
 903d0d46098b52d952f54c251b80e445ed594043e5312a180ac5a263b5e40f13  projects/06-linux-server-monitoring-tool/scripts/server-monitor.sh
 8a4310f6e51a47fe24ea12845102e526d9aef957759b19899ae57f312945fabd  projects/07-linux-log-analysis-and-security-tool/scripts/log-security-analyzer.sh
