@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+
+set -u
+
+if ! systemctl is-active --quiet haproxy; then
+    exit 1
+fi
+
+if ! curl \
+    --silent \
+    --show-error \
+    --fail \
+    --max-time 1 \
+    http://127.0.0.1:8404/ > /dev/null; then
+    exit 1
+fi
+
+exit 0
