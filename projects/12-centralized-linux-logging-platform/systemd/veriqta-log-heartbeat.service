@@ -1,0 +1,6 @@
+[Unit]
+Description=VERIQTA centralized logging heartbeat
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/veriqta-log-heartbeat

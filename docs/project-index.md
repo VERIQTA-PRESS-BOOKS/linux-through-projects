@@ -15,7 +15,7 @@ Use the chapter listed for your project in the first edition. Start with Chapter
 | 09 | 11 | Linux Service Reliability Project |
 | 10 | 12 | Linux System Administration CLI |
 | 11 | 13 | Production LEMP Web Application Platform |
-| 12 | 14 | Centralized Linux Logging Platform |
+| 12 | 14 | [Centralized Linux Logging Platform](../projects/12-centralized-linux-logging-platform/README.md) |
 | 13 | 15 | Automated Linux Configuration Management Platform |
 | 14 | 16 | Highly Available Linux Web Platform |
 | 15 | 17 | [Linux Security Monitoring Platform](../projects/15-linux-security-monitoring-platform/README.md) |

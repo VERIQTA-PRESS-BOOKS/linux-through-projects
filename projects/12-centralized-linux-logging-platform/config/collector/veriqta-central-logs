@@ -1,0 +1,17 @@
+/var/log/remote/*/*.log
+/var/log/central/*/*.log
+{
+    daily
+    rotate 14
+    compress
+    delaycompress
+    missingok
+    notifempty
+    dateext
+    create 0640 syslog adm
+    sharedscripts
+
+    postrotate
+        /usr/bin/systemctl kill -s HUP rsyslog.service >/dev/null 2>&1 || true
+    endscript
+}
