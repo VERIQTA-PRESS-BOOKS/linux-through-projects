@@ -1,0 +1,50 @@
+---
+- name: Create application group
+  ansible.builtin.group:
+    name: "{{ application_group }}"
+    system: true
+    state: present
+
+- name: Create application user
+  ansible.builtin.user:
+    name: "{{ application_user }}"
+    group: "{{ application_group }}"
+    system: true
+    create_home: false
+    shell: /usr/sbin/nologin
+    state: present
+
+- name: Create application directory
+  ansible.builtin.file:
+    path: "{{ application_directory }}"
+    state: directory
+    owner: "{{ application_user }}"
+    group: "{{ application_group }}"
+    mode: "0750"
+
+- name: Deploy application
+  ansible.builtin.template:
+    src: veriqta-status-server.py.j2
+    dest: "{{ application_directory }}/server.py"
+    owner: "{{ application_user }}"
+    group: "{{ application_group }}"
+    mode: "0750"
+  notify: Restart VERIQTA status service
+
+- name: Deploy systemd service
+  ansible.builtin.template:
+    src: veriqta-status.service.j2
+    dest: "/etc/systemd/system/{{ application_service_name }}.service"
+    owner: root
+    group: root
+    mode: "0644"
+  notify:
+    - Reload systemd
+    - Restart VERIQTA status service
+
+- name: Ensure application service is enabled and running
+  ansible.builtin.systemd_service:
+    name: "{{ application_service_name }}"
+    enabled: true
+    state: started
+    daemon_reload: true

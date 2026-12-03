@@ -1,0 +1,8 @@
+---
+common_packages:
+  - curl
+  - vim
+  - git
+  - unzip
+  - ca-certificates
+  - ufw

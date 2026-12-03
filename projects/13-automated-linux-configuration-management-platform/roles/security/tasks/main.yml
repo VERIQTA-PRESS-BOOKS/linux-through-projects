@@ -1,0 +1,34 @@
+---
+- name: Install UFW
+  ansible.builtin.apt:
+    name: ufw
+    state: present
+
+- name: Allow SSH before enabling firewall
+  community.general.ufw:
+    rule: allow
+    name: OpenSSH
+
+- name: Set default incoming policy
+  community.general.ufw:
+    direction: incoming
+    policy: deny
+
+- name: Set default outgoing policy
+  community.general.ufw:
+    direction: outgoing
+    policy: allow
+
+- name: Enable UFW
+  community.general.ufw:
+    state: enabled
+
+- name: Install managed SSH hardening drop-in
+  ansible.builtin.template:
+    src: 99-veriqta-hardening.conf.j2
+    dest: /etc/ssh/sshd_config.d/99-veriqta-hardening.conf
+    owner: root
+    group: root
+    mode: "0644"
+    validate: "/usr/sbin/sshd -t -f %s"
+  notify: Restart SSH

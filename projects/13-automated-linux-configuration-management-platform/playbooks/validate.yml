@@ -1,0 +1,73 @@
+---
+- name: Validate managed Linux environment
+  hosts: managed_servers
+  become: true
+  gather_facts: true
+
+  tasks:
+
+    - name: Verify VERIQTA directory exists
+      ansible.builtin.stat:
+        path: /opt/veriqta
+      register: veriqta_directory
+
+    - name: Assert VERIQTA directory exists
+      ansible.builtin.assert:
+        that:
+          - veriqta_directory.stat.exists
+          - veriqta_directory.stat.isdir
+        fail_msg: "/opt/veriqta is missing"
+        success_msg: "/opt/veriqta exists"
+
+    - name: Verify Alice exists
+      ansible.builtin.command:
+        cmd: id alice
+      changed_when: false
+
+    - name: Verify firewall status
+      ansible.builtin.command:
+        cmd: ufw status
+      register: ufw_status
+      changed_when: false
+
+    - name: Assert firewall is active
+      ansible.builtin.assert:
+        that:
+          - "'Status: active' in ufw_status.stdout"
+        fail_msg: "UFW is not active"
+        success_msg: "UFW is active"
+
+- name: Validate web servers
+  hosts: webservers
+  become: true
+  gather_facts: false
+
+  tasks:
+
+    - name: Validate Nginx configuration
+      ansible.builtin.command:
+        cmd: nginx -t
+      changed_when: false
+
+    - name: Check Nginx service
+      ansible.builtin.command:
+        cmd: systemctl is-active nginx
+      register: nginx_state
+      changed_when: false
+
+    - name: Assert Nginx is active
+      ansible.builtin.assert:
+        that:
+          - nginx_state.stdout == "active"
+
+    - name: Verify local website
+      ansible.builtin.uri:
+        url: http://127.0.0.1/
+        status_code: 200
+        return_content: true
+      register: web_response
+
+    - name: Verify managed page content
+      ansible.builtin.assert:
+        that:
+          - "'VERIQTA Managed Linux Platform' in web_response.content"

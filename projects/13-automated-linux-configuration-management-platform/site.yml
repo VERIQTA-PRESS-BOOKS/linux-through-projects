@@ -1,0 +1,35 @@
+---
+- name: Configure base Linux platform
+  hosts: managed_servers
+  become: true
+  gather_facts: true
+
+  roles:
+    - common
+    - users
+
+- name: Apply security baseline
+  hosts: managed_servers
+  become: true
+  gather_facts: true
+  serial: 1
+
+  roles:
+    - security
+
+- name: Configure web infrastructure
+  hosts: webservers
+  become: true
+  gather_facts: true
+  serial: 1
+
+  roles:
+    - webserver
+
+- name: Configure application infrastructure
+  hosts: appservers
+  become: true
+  gather_facts: true
+
+  roles:
+    - application

@@ -1,0 +1,6 @@
+---
+web_package: nginx
+web_service: nginx
+web_root: /var/www/veriqta
+web_server_name: "_"
+web_http_port: 80

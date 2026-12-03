@@ -1,0 +1,15 @@
+---
+- name: Create managed administrative group
+  ansible.builtin.group:
+    name: "{{ managed_admin_group }}"
+    state: present
+
+- name: Create managed users
+  ansible.builtin.user:
+    name: "{{ item.name }}"
+    groups: "{{ item.groups | join(',') }}"
+    append: true
+    create_home: true
+    shell: /bin/bash
+    state: present
+  loop: "{{ managed_users }}"

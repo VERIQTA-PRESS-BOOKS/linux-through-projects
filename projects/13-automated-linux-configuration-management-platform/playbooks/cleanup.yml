@@ -1,0 +1,48 @@
+---
+- name: Remove project-specific web configuration
+  hosts: webservers
+  become: true
+
+  tasks:
+
+    - name: Remove VERIQTA Nginx site symlink
+      ansible.builtin.file:
+        path: /etc/nginx/sites-enabled/veriqta
+        state: absent
+
+    - name: Remove VERIQTA Nginx configuration
+      ansible.builtin.file:
+        path: /etc/nginx/sites-available/veriqta
+        state: absent
+
+    - name: Remove VERIQTA website
+      ansible.builtin.file:
+        path: /var/www/veriqta
+        state: absent
+
+- name: Remove project application
+  hosts: appservers
+  become: true
+
+  tasks:
+
+    - name: Stop and disable project application
+      ansible.builtin.systemd_service:
+        name: veriqta-status
+        state: stopped
+        enabled: false
+      failed_when: false
+
+    - name: Remove project systemd unit
+      ansible.builtin.file:
+        path: /etc/systemd/system/veriqta-status.service
+        state: absent
+
+    - name: Reload systemd
+      ansible.builtin.systemd_service:
+        daemon_reload: true
+
+    - name: Remove project application directory
+      ansible.builtin.file:
+        path: /opt/veriqta/status-service
+        state: absent

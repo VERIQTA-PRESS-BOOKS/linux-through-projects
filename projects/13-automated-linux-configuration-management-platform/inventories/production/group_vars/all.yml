@@ -1,0 +1,15 @@
+---
+platform_name: "VERIQTA Linux Platform"
+
+platform_timezone: "Etc/UTC"
+
+managed_admin_group: "platform-admins"
+
+managed_users:
+  - name: alice
+    groups:
+      - platform-admins
+
+  - name: bob
+    groups:
+      - platform-admins

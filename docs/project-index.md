@@ -16,7 +16,7 @@ Use the chapter listed for your project in the first edition. Start with Chapter
 | 10 | 12 | [Linux System Administration CLI](../projects/10-linux-system-administration-cli/README.md) |
 | 11 | 13 | [Production LEMP Web Application Platform](../projects/11-production-lemp-web-application-platform/README.md) |
 | 12 | 14 | [Centralized Linux Logging Platform](../projects/12-centralized-linux-logging-platform/README.md) |
-| 13 | 15 | Automated Linux Configuration Management Platform |
+| 13 | 15 | [Automated Linux Configuration Management Platform](../projects/13-automated-linux-configuration-management-platform/README.md) |
 | 14 | 16 | Highly Available Linux Web Platform |
 | 15 | 17 | [Linux Security Monitoring Platform](../projects/15-linux-security-monitoring-platform/README.md) |
 | 16 | 18 | [Linux Disaster Recovery Platform](../projects/16-linux-disaster-recovery-platform/README.md) |

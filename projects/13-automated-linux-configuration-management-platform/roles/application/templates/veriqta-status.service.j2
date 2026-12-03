@@ -1,0 +1,18 @@
+[Unit]
+Description=VERIQTA Status Service
+After=network.target
+
+[Service]
+Type=simple
+User={{ application_user }}
+Group={{ application_group }}
+WorkingDirectory={{ application_directory }}
+ExecStart=/usr/bin/python3 {{ application_directory }}/server.py
+Restart=on-failure
+RestartSec=3
+
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
