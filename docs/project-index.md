@@ -1,0 +1,36 @@
+# Project Index
+
+Use the chapter listed for your project in the first edition. Start with Chapters 1 and 2 for laboratory preparation and the project workflow.
+
+| Project | Chapter | Title |
+| --- | --- | --- |
+| 01 | 3 | Linux User & Access Management System |
+| 02 | 4 | Linux Server Security Hardening |
+| 03 | 5 | Automated Linux Backup & Restore System |
+| 04 | 6 | Linux Storage Management Environment |
+| 05 | 7 | Production-Style Linux Web Server |
+| 06 | 8 | Linux Server Monitoring Tool |
+| 07 | 9 | Linux Log Analysis & Security Tool |
+| 08 | 10 | Remote Linux Administration Toolkit |
+| 09 | 11 | Linux Service Reliability Project |
+| 10 | 12 | Linux System Administration CLI |
+| 11 | 13 | Production LEMP Web Application Platform |
+| 12 | 14 | Centralized Linux Logging Platform |
+| 13 | 15 | Automated Linux Configuration Management Platform |
+| 14 | 16 | Highly Available Linux Web Platform |
+| 15 | 17 | Linux Security Monitoring Platform |
+| 16 | 18 | Linux Disaster Recovery Platform |
+| 17 | 19 | Linux Network Services Infrastructure |
+| 18 | 20 | Containerized Linux Application Platform |
+| 19 | 21 | Linux CI/CD Deployment Server |
+| 20 | 22 | Linux Incident Response Environment |
+| 21 | 23 | Enterprise High-Availability Linux Infrastructure |
+| 22 | 24 | Production Kubernetes Infrastructure on Linux |
+| 23 | 25 | Enterprise Linux Identity & Access Platform |
+| 24 | 26 | Linux Observability Platform |
+| 25 | 27 | Enterprise Linux Disaster Recovery Architecture |
+| 26 | 28 | Zero-Trust Linux Infrastructure |
+| 27 | 29 | Enterprise Linux Automation Platform |
+| 28 | 30 | Linux Performance Engineering Platform |
+| 29 | 31 | Production Linux Incident Simulation |
+| 30 | 32 | Enterprise Linux Infrastructure Architecture |
