@@ -1,0 +1,243 @@
+#!/usr/bin/env bash
+
+set -u
+set -o pipefail
+
+SCRIPT_PATH="$(readlink -f -- "${BASH_SOURCE[0]}")" || exit 3
+SCRIPT_DIR="$(
+    cd -- "$(dirname -- "$SCRIPT_PATH")" &&
+    pwd
+)" || exit 3
+
+PROJECT_DIR="$(
+    cd -- "$SCRIPT_DIR/.." &&
+    pwd
+)"
+
+LIB_DIR="$PROJECT_DIR/lib"
+
+if [[ ! -r "$LIB_DIR/common.sh" ]]; then
+    echo "ERROR: common.sh not found." >&2
+    exit 3
+fi
+
+# shellcheck disable=SC1091
+source "$LIB_DIR/common.sh"
+
+# shellcheck disable=SC1091
+source "$LIB_DIR/system.sh"
+
+# shellcheck disable=SC1091
+source "$LIB_DIR/health.sh"
+
+# shellcheck disable=SC1091
+source "$LIB_DIR/diagnostics.sh"
+
+load_config
+if ! validate_config; then
+    error "Configuration validation failed."
+    exit 3
+fi
+
+usage() {
+
+    cat <<EOF
+sysadminctl - VERIQTA Linux System Administration CLI
+
+Usage:
+  sysadminctl COMMAND [OPTIONS]
+
+Commands:
+  help                     Show this help message
+  version                  Show version
+  info                     Show system information
+  uptime                   Show system uptime
+  cpu                      Show CPU and load information
+  memory                   Show memory information
+  storage                  Show filesystem and block-device information
+  processes [--limit N]    Show process information
+  network                  Show network information
+  services                 Show systemd service information
+  logs [--lines N]         Show recent high-priority journal messages
+  health                   Run health checks
+  diagnose                 Run basic diagnostic collection
+  all                      Display all major information sections
+
+Examples:
+  sysadminctl info
+  sysadminctl health
+  sysadminctl processes
+  sysadminctl processes --limit 20
+  sysadminctl logs --lines 50
+  sysadminctl diagnose
+  sysadminctl all
+
+Configuration:
+  Default:
+    \$HOME/.config/sysadminctl/sysadminctl.conf
+
+  Override:
+    SYSADMINCTL_CONFIG=/path/to/config sysadminctl health
+
+Exit status for health:
+  0    Healthy
+  1    Warning
+  2    Critical
+
+EOF
+}
+
+parse_process_limit() {
+
+    local limit=10
+
+    while (( $# > 0 )); do
+
+        case "$1" in
+
+            --limit)
+
+                if (( $# < 2 )); then
+                    error "--limit requires a value."
+                    return 2
+                fi
+
+                limit="$2"
+                shift 2
+                ;;
+
+            *)
+
+                error "Unknown processes option: $1"
+                return 2
+                ;;
+
+        esac
+
+    done
+
+    show_processes "$limit"
+}
+
+parse_log_lines() {
+
+    local lines=20
+
+    while (( $# > 0 )); do
+
+        case "$1" in
+
+            --lines)
+
+                if (( $# < 2 )); then
+                    error "--lines requires a value."
+                    return 2
+                fi
+
+                lines="$2"
+                shift 2
+                ;;
+
+            *)
+
+                error "Unknown logs option: $1"
+                return 2
+                ;;
+
+        esac
+
+    done
+
+    show_logs "$lines"
+}
+
+show_all() {
+
+    show_system_info
+    show_uptime
+    show_cpu
+    show_memory
+    show_storage
+    show_processes 10
+    show_network
+    show_services
+}
+
+main() {
+
+    local command="${1:-help}"
+
+    if (( $# > 0 )); then
+        shift
+    fi
+
+    case "$command" in
+
+        help|-h|--help)
+            usage
+            ;;
+
+        version|-V|--version)
+            printf 'sysadminctl %s\n' \
+                "$SYSADMINCTL_VERSION"
+            ;;
+
+        info)
+            show_system_info
+            ;;
+
+        uptime)
+            show_uptime
+            ;;
+
+        cpu)
+            show_cpu
+            ;;
+
+        memory)
+            show_memory
+            ;;
+
+        storage)
+            show_storage
+            ;;
+
+        processes)
+            parse_process_limit "$@"
+            ;;
+
+        network)
+            show_network
+            ;;
+
+        services)
+            show_services
+            ;;
+
+        logs)
+            parse_log_lines "$@"
+            ;;
+
+        health)
+            show_health
+            ;;
+
+        diagnose)
+            run_diagnostics
+            ;;
+
+        all)
+            show_all
+            ;;
+
+        *)
+            error "Unknown command: $command"
+            echo
+            usage
+            return 2
+            ;;
+
+    esac
+}
+
+main "$@"

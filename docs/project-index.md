@@ -13,7 +13,7 @@ Use the chapter listed for your project in the first edition. Start with Chapter
 | 07 | 9 | Linux Log Analysis & Security Tool |
 | 08 | 10 | [Remote Linux Administration Toolkit](../projects/08-remote-linux-administration-toolkit/README.md) |
 | 09 | 11 | Linux Service Reliability Project |
-| 10 | 12 | Linux System Administration CLI |
+| 10 | 12 | [Linux System Administration CLI](../projects/10-linux-system-administration-cli/README.md) |
 | 11 | 13 | Production LEMP Web Application Platform |
 | 12 | 14 | [Centralized Linux Logging Platform](../projects/12-centralized-linux-logging-platform/README.md) |
 | 13 | 15 | Automated Linux Configuration Management Platform |
