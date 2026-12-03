@@ -1,0 +1,151 @@
+pipeline {
+
+    agent any
+
+    options {
+        timestamps()
+        disableConcurrentBuilds()
+        buildDiscarder(
+            logRotator(
+                numToKeepStr: '20',
+                artifactNumToKeepStr: '10'
+            )
+        )
+    }
+
+    environment {
+        APP_HOST = 'APP01_IP'
+        APP_USER = 'deploy'
+    }
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                checkout scm
+
+                sh '''
+                    set -eux
+
+                    git rev-parse HEAD
+                    git status --short
+                '''
+            }
+        }
+
+        stage('Validate') {
+            steps {
+                sh '''
+                    set -eux
+
+                    python3 -m py_compile \
+                        application/app.py \
+                        application/test_app.py
+
+                    bash -n scripts/test.sh
+                    bash -n scripts/build.sh
+                '''
+            }
+        }
+
+        stage('Test') {
+            steps {
+                sh '''
+                    set -eux
+
+                    ./scripts/test.sh
+                '''
+            }
+        }
+
+        stage('Build') {
+            steps {
+                sh '''
+                    set -eux
+
+                    ./scripts/build.sh
+
+                    RELEASE_ID="$(cat artifacts/LATEST_RELEASE)"
+
+                    (cd artifacts && sha256sum -c "${RELEASE_ID}.tar.gz.sha256")
+
+                    tar -tzf \
+                        "artifacts/${RELEASE_ID}.tar.gz"
+                '''
+            }
+        }
+
+        stage('Archive') {
+            steps {
+                archiveArtifacts(
+                    artifacts: 'artifacts/*.tar.gz,artifacts/*.sha256,artifacts/LATEST_RELEASE',
+                    fingerprint: true
+                )
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                sshagent(
+                    credentials: ['veriqta-app01-deploy']
+                ) {
+                    sh '''
+                        set -eux
+
+                        RELEASE_ID="$(cat artifacts/LATEST_RELEASE)"
+
+                        scp \
+                            "artifacts/${RELEASE_ID}.tar.gz" \
+                            "${APP_USER}@${APP_HOST}:/opt/veriqta-portal/incoming/"
+
+                        scp \
+                            "artifacts/${RELEASE_ID}.tar.gz.sha256" \
+                            "${APP_USER}@${APP_HOST}:/opt/veriqta-portal/incoming/"
+
+                        ssh \
+                            "${APP_USER}@${APP_HOST}" \
+                            "sudo -n /usr/local/sbin/veriqta-deploy-release '${RELEASE_ID}'"
+                    '''
+                }
+            }
+        }
+
+        stage('Verify') {
+            steps {
+                sh '''
+                    set -eux
+
+                    curl \
+                        --fail \
+                        --silent \
+                        --show-error \
+                        "http://${APP_HOST}/health"
+
+                    curl \
+                        --fail \
+                        --silent \
+                        --show-error \
+                        "http://${APP_HOST}/"
+                '''
+            }
+        }
+    }
+
+    post {
+
+        success {
+            echo 'CI/CD deployment completed successfully.'
+        }
+
+        failure {
+            echo 'Pipeline failed. Inspect the failed stage before retrying.'
+        }
+
+        always {
+            sh '''
+                echo "Build: ${BUILD_NUMBER}"
+                echo "Commit: ${GIT_COMMIT:-unknown}"
+            '''
+        }
+    }
+}
