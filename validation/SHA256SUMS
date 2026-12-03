@@ -26,6 +26,17 @@ df527c918e1c73bd64e3dad132dbe33adbfea1f06e2b1c4838077a0ca1c25477  projects/06-li
 16acf9756a053f0276c5ca091cd0731a75b7ea733776e6065c9716944afe47bf  projects/10-linux-system-administration-cli/lib/system.sh
 933084683915c65f2c4621096c58caa5d3270f32204f8e827db64c65d65b3fa2  projects/10-linux-system-administration-cli/tests/test-cli.sh
 f0eada7f1e9fc91d73caebe8960b94a41ed7ef014f976101360ca6164e1540ea  projects/10-linux-system-administration-cli/tests/test-health.sh
+aba0c3eda68ca18e3fd786dc1f4450b09f13c9b42f7dc330c6964cfa2e646ec3  projects/11-production-lemp-web-application-platform/application/public/health.php
+e1b2760e3b2887a52ccb78904f6133b6b73defa689804aeb66b292b616c6bacb  projects/11-production-lemp-web-application-platform/application/public/index.php
+a2ec7ee55919ed592ff05540c8a137b4c33ca90905efd37358821173e7b52b46  projects/11-production-lemp-web-application-platform/application/src/database.php
+940d22c206fded802960724e5bff2cd94c95453fdafba1345a229931c4fc46bd  projects/11-production-lemp-web-application-platform/automation/deploy.sh
+59dd6d7fa33e44cb87a85515762b780c186da73b92be85f118db0c78df97f8b5  projects/11-production-lemp-web-application-platform/config/nginx/http/portal.veriqta.test.conf
+738c0ad77e74cd2f002f72798f46fe9376b2a25b475339130111a97a0bfab063  projects/11-production-lemp-web-application-platform/config/nginx/https/portal.veriqta.test.conf
+e081949e9d83049b3e4d18cc6d8fc72d86eca1a4d3cbcb52807818fcea3f2806  projects/11-production-lemp-web-application-platform/config/portal.env.example
+1dcbe6781faa3bd4c05e654ab11a6d33f475f75122759f1c94c24f71500132f2  projects/11-production-lemp-web-application-platform/config/tls/portal-ext.cnf
+b46fd8682afb8bd46c8fad86bfb2dfe8fbcfd22437b6e5924e42cdb7a1ff8182  projects/11-production-lemp-web-application-platform/config/tls/portal-openssl.cnf
+f075d1de5104737d5458f0ba5c4ce31112935c40afc4a613e3a653ea06bc4b04  projects/11-production-lemp-web-application-platform/scripts/backup-db.sh
+f87161030baff8a1541b2556eb11f771be40d53d140ee370aadd3f39b5122ee1  projects/11-production-lemp-web-application-platform/scripts/health-check.sh
 1564e88cb3717ca3e8ade684266f2b54c3fdd1b227d4f266b4a8bded5604cac0  projects/12-centralized-linux-logging-platform/config/clients/90-central-forwarding.conf
 dd67c09e82e80c309c226ecdf249d96b6cdd2f1617e0cb1dfacc25d6e6be2a57  projects/12-centralized-linux-logging-platform/config/clients/91-application-files.conf
 34049778fd0cda7f476959244216f6ece3a8ee4d85bfa0a403bf1bdbadb5ccbe  projects/12-centralized-linux-logging-platform/config/collector/10-remote-input.conf

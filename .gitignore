@@ -13,3 +13,5 @@ kubeconfig.*
 *.tfstate
 *.tfstate.*
 .terraform/
+*.env
+!*.env.example
