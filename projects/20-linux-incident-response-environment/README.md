@@ -11,10 +11,14 @@ Use these files with Chapter 22. Complete the chapter's setup on `app01` before 
 | Phase 4 · Build the System Baseline | [collect-baseline.sh](scripts/collect-baseline.sh) | `/usr/local/sbin/veriqta-collect-baseline` |
 | Build a Live-Response Collector | [collect-live-response.sh](scripts/collect-live-response.sh) | `/usr/local/sbin/veriqta-live-response` |
 
+### Prepare the collectors on app01
+
+1. At Phase 4, open `sudo nano /usr/local/sbin/veriqta-collect-baseline` on `app01`. Paste the complete baseline script and save. You can use `sudo vi` with the same path.
+2. Use the chapter’s ownership and execute-permission commands and capture the baseline before beginning the incident exercises. When you reach the live-response step, repeat the edit and permission steps for `/usr/local/sbin/veriqta-live-response`. Pass the case ID from the walkthrough when the book tells you to run it.
+3. Use the book’s evidence-transfer steps to move the resulting case archive to the analyst host.
+
+In `nano`, press Ctrl+O, Enter and Ctrl+X to save and exit. In `vi`, press `i` before pasting, then Esc, type `:wq` and press Enter. Check Bash scripts with `bash -n` followed by the file path before running them.
+
 ## 3. Verify your result
 
-Follow the chapter's file ownership, permissions and invocation steps. The live-response collector takes the case ID from the walkthrough. Use the chapter's checks on the analyst host to confirm archive integrity before target cleanup.
-
-Check each archive and its file manifest from the analyst host before cleaning up the target.
-
-Keep collected logs and evidence private. Publish only sanitized findings and your own explanation in your portfolio.
+From the analyst host, verify that the archive opens and its manifest matches the collected files. Finish the chapter’s evidence checks before cleaning up `app01`. Keep raw logs and evidence private. For your portfolio, share sanitized findings and explain what changed from your baseline.
