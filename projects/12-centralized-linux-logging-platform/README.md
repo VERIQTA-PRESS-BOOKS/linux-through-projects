@@ -4,6 +4,8 @@
 
 Use these files with Chapter 14. Use the four isolated Ubuntu Server guests named in the chapter. Set up name resolution for `log01` before enabling source forwarding. Keep TCP 514 within the private lab network.
 
+You’ll collect logs from `web01`, `app01` and `db01` on `log01`. The Host column tells you where to make each change. The collector listens and stores incoming logs, while the source machines forward events and send heartbeats.
+
 ## 2. Use the companion files
 
 | Book step | Download | Host | Destination |
@@ -21,8 +23,14 @@ Use these files with Chapter 14. Use the four isolated Ubuntu Server guests name
 | Phase 22: Create a Full Platform Health Check | [logging-health.sh](scripts/logging-health.sh) | log01 | `~/centralized-linux-logging-platform/scripts/logging-health.sh` |
 | Phase 24: Configure logrotate | [veriqta-central-logs](config/collector/veriqta-central-logs) | log01 | `/etc/logrotate.d/veriqta-central-logs` |
 
+### Prepare the files for your current step
+
+1. Before editing, check your terminal is connected to the host shown in the table. Complete the collector input and storage steps before turning on forwarding from the sources.
+2. Open the listed destination using `nano` or `vi`. Use the chapter’s administrative edit for system files. For the Phase 20 script, for example, open `nano ~/centralized-linux-logging-platform/scripts/source-freshness.sh` on `log01`, paste the full listing and save.
+3. Check Bash scripts with `bash -n` followed by the destination path, then follow the chapter’s permission and execution steps. For rsyslog changes, use the chapter’s `sudo rsyslogd -N1` check on the edited host before restarting the service. Install the heartbeat script, unit and timer on each source before enabling its timer as directed in the book.
+
+In `nano`, save with Ctrl+O, press Enter, then exit with Ctrl+X. In `vi`, press `i` before pasting, then Esc followed by `:wq` and Enter to save and exit.
+
 ## 3. Verify your result
 
-Use the chapter’s checks before reloading rsyslog or enabling the timers. Confirm that each source sends a distinct heartbeat, that the collector sorts logs by host, and that local logging continues after cleanup.
-
-Check heartbeat delivery from each source and repeat the checks after the hostname and disk-space exercises. Verify that filtering and rotation behave as described in the chapter.
+Send the chapter’s test events and confirm that `log01` files each event under its source host. Check that scheduled heartbeats arrive from all three sources, then repeat the checks after the hostname and disk-space recovery exercises. Verify filtering and rotation at their book checkpoints and confirm local logging still works after cleanup.
