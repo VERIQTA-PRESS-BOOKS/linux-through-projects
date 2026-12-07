@@ -6,6 +6,8 @@ Use these files with Chapter 15. Prepare four isolated Ubuntu guests and follow 
 
 These are the completed workspace files. Follow the chapter’s phases to build and verify the roles. Keep the folder structure together on control01, check the inventory, and preview changes before applying them.
 
+You’ll use `control01` to apply repeatable configuration to `web01`, `web02` and `app01`. The inventory tells Ansible which hosts to manage, the roles describe their configuration, and `site.yml` coordinates deployment.
+
 ## 2. Use the companion files
 
 | Book step | File in the control01 workspace |
@@ -39,6 +41,14 @@ These are the completed workspace files. Follow the chapter’s phases to build 
 | Create the Nginx Template | [roles/webserver/templates/veriqta.conf.j2](roles/webserver/templates/veriqta.conf.j2) |
 | Build the Master Playbook | [site.yml](site.yml) |
 
+### Prepare the files for your current step
+
+1. On `control01`, build the workspace under `~/ansible-configuration-platform` in chapter order. Use the completed files in the table to compare your work after the corresponding book phases. Where a row lists several steps, finish those steps before comparing that file.
+2. To edit the inventory, open `nano ~/ansible-configuration-platform/inventories/production/hosts.ini` or use `vi` with the same path. Enter your own lab addresses, save, and follow the chapter’s inventory and SSH checks. Confirm access with the `ansible` account and verify administrative access before deploying roles.
+3. Run the playbooks from the workspace on `control01`. Follow the chapter’s previews and deployment checkpoints before running `site.yml`. YAML playbooks and templates are read by Ansible. Keep them in their listed folders so Ansible can find them.
+
+In `nano`, save with Ctrl+O, press Enter, then exit with Ctrl+X. In `vi`, press `i` before pasting, then Esc followed by `:wq` and Enter to save and exit.
+
 ## 3. Verify your result
 
-Verify both web servers and the application endpoint. Run the playbook again and check for unexpected changes before cleanup.
+Verify both web servers and the application endpoint using Chapter 15. Run the main playbook a second time and investigate any unexpected changes in the recap. Complete the chapter’s recovery checks before using its cleanup playbook.
