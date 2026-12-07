@@ -9,3 +9,4 @@ Use the [project index](docs/project-index.md) to locate the corresponding chapt
 - [Draw and document your architecture](docs/draw-your-lab.md)
 - [Project 01 files](projects/01-linux-user-and-access-management-system/README.md)
 - [Engineering documentation templates](documentation-templates/README.md)
+- [Organize your own project repository](docs/portfolio.md)
