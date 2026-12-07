@@ -1,6 +1,6 @@
 # Project Index
 
-Start with [Project Zero · Set up your Linux lab](../projects/00-linux-lab-setup/README.md) if you need to prepare your environment.
+Start with [Project 00 · Set up your Linux lab](../projects/00-linux-lab-setup/README.md) if you need to prepare your environment.
 
 Use the chapter listed for your project. Start with Chapters 1 and 2 for laboratory preparation and the project workflow. See [how to use the downloads](getting-started.md) and [draw your own lab architecture](draw-your-lab.md).
 
