@@ -1,8 +1,12 @@
 # Project 13 · Automated Linux Configuration Management Platform
 
+## 1. Prepare your lab
+
 Use these files with Chapter 15. Prepare four isolated Ubuntu guests and follow the chapter to establish SSH trust, the named ansible account, and administrative access. Use your lab addresses in the inventory. Keep passwords and keys outside Git.
 
 These are the completed workspace files. Follow the chapter’s phases to build and verify the roles. Keep the folder structure together on control01, check the inventory, and preview changes before applying them.
+
+## 2. Use the companion files
 
 | Book step | File in the control01 workspace |
 | --- | --- |
@@ -34,5 +38,7 @@ These are the completed workspace files. Follow the chapter’s phases to build 
 | Create Website Template | [roles/webserver/templates/index.html.j2](roles/webserver/templates/index.html.j2) |
 | Create the Nginx Template | [roles/webserver/templates/veriqta.conf.j2](roles/webserver/templates/veriqta.conf.j2) |
 | Build the Master Playbook | [site.yml](site.yml) |
+
+## 3. Verify your result
 
 Verify both web servers and the application endpoint. Run the playbook again and check for unexpected changes before cleanup.

@@ -2,16 +2,16 @@
 
 Follow Chapter 3 of *Linux Through Projects*. Start on the isolated Ubuntu Server administration VM prepared in Section 3.5. Sign in as the named lab administrator. Keep the console and recovery point available.
 
-## What you’ll build
+## 1. What you’ll build and prepare
 
 You’ll create departmental users and groups, control access to shared directories, delegate limited administrative tasks, and configure SSH. At the end, use Chapter 3’s access matrix to check both a permitted action and an action Linux should deny.
 
 1. Follow Sections 3.3–3.5 to understand the accounts and prepare the server.
 2. Follow Sections 3.6–3.12 to build the groups, users, permissions, administrative rules, and SSH access. The scripts below use the names and paths set up in those sections.
 3. Use the three companion files at the steps indicated below. Run them in chapter order.
-4. Complete the chapter’s failure exercises and repeat the access checks after restoring the baseline. Before Section 3.20 cleanup, save your portfolio notes outside the VM. Keep the audit output under the lab’s private evidence directory. See [how to organize your own project repository](../../docs/portfolio.md) for the files you can share.
+4. Complete the chapter’s failure exercises and repeat the access checks after restoring the baseline. Before Section 3.20 cleanup, save your portfolio notes outside the VM. Keep the audit output under the lab’s private evidence directory. See [how to organize your own project repository](../../README.md#organize-your-own-project-repository) for the files you can share.
 
-## Find your script
+## 2. Find your script
 
 | Chapter step | Open this file on GitHub and use **Raw** to copy the script | What to look for |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ You’ll create departmental users and groups, control access to shared director
 | 3.14 · Implementing Access Auditing | [scripts/access-audit.sh](scripts/access-audit.sh) | Compare the accounts, groups, directory permissions, and delegated privileges with the chapter. |
 | 3.15 · Testing Authorized and Unauthorized Operations | [tests/test-access.sh](tests/test-access.sh) | After the chapter creates the test files, expect ten PASS lines, including the expected denials. |
 
-## Copy a script into your lab terminal
+## 3. Copy and run a script in your lab terminal
 
 1. Open the terminal connected to your Ubuntu lab VM. Run **hostname** and **whoami** to confirm the machine and account. Then enter the project directory created in Section 3.5:
 

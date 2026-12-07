@@ -1,6 +1,10 @@
 # Project 09 · Linux Service Reliability Project
 
+## 1. Prepare your lab
+
 Use these files with Chapter 11. Prepare the isolated Ubuntu Server lab and follow Chapter 11 to create the service accounts and directories before copying files. Keep the API bound to loopback and use the chapter’s Nginx routing. Run failure exercises only in the lab.
+
+## 2. Use the companion files
 
 | Book step | Download | Destination on the lab host |
 | --- | --- | --- |
@@ -15,6 +19,8 @@ Use these files with Chapter 11. Prepare the isolated Ubuntu Server lab and foll
 | PHASE 21: Create Heartbeat Environment | [veriqta-heartbeat.env.example](configs/veriqta-heartbeat.env.example) | `/etc/default/veriqta-heartbeat` |
 | PHASE 26: Build Service Health Script | [service-health.sh](scripts/service-health.sh) | `~/linux-service-reliability/scripts/service-health.sh` |
 | PHASE 32: Create Automated Service Validation | [test-services.sh](tests/test-services.sh) | `~/linux-service-reliability/tests/test-services.sh` |
+
+## 3. Verify your result
 
 Use the chapter’s setup and verification instructions before running a file. Copy, configure and execute only the listings for your current step.
 

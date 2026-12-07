@@ -1,6 +1,10 @@
 # Project 10 · Linux System Administration CLI
 
+## 1. Prepare your lab
+
 Use these files with Chapter 12. Build the CLI phase by phase in an isolated Ubuntu Server 24.04 LTS guest. These downloads are the completed assembly of the chapter files. Use them to compare your work after completing the applicable phases.
+
+## 2. Use the companion files
 
 | Book steps | Download | Lab path under the project workspace |
 | --- | --- | --- |
@@ -12,6 +16,8 @@ Use these files with Chapter 12. Build the CLI phase by phase in an isolated Ubu
 | Phase 13 | [Configuration example](config/sysadminctl.conf.example) | `config/sysadminctl.conf.example` |
 | Phase 37 | [CLI test suite](tests/test-cli.sh) | `tests/test-cli.sh` |
 | Phase 39 | [Health tests](tests/test-health.sh) | `tests/test-health.sh` |
+
+## 3. Verify your result
 
 Keep the directory layout intact under `~/linux-system-administration-cli` when testing the assembled files. Follow the chapter to install the user configuration and select the intended account. Use the chapter’s cleanup steps after testing any system-wide symlink or temporary test unit.
 

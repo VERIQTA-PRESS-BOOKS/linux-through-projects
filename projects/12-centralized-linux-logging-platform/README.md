@@ -1,6 +1,10 @@
 # Project 12 · Centralized Linux Logging Platform
 
+## 1. Prepare your lab
+
 Use these files with Chapter 14. Use the four isolated Ubuntu Server guests named in the chapter. Set up name resolution for `log01` before enabling source forwarding. Keep TCP 514 within the private lab network.
+
+## 2. Use the companion files
 
 | Book step | Download | Host | Destination |
 | --- | --- | --- | --- |
@@ -16,6 +20,8 @@ Use these files with Chapter 14. Use the four isolated Ubuntu Server guests name
 | Create a systemd Timer | [veriqta-log-heartbeat.timer](systemd/veriqta-log-heartbeat.timer) | web01, app01, db01 | `/etc/systemd/system/veriqta-log-heartbeat.timer` |
 | Phase 22: Create a Full Platform Health Check | [logging-health.sh](scripts/logging-health.sh) | log01 | `~/centralized-linux-logging-platform/scripts/logging-health.sh` |
 | Phase 24: Configure logrotate | [veriqta-central-logs](config/collector/veriqta-central-logs) | log01 | `/etc/logrotate.d/veriqta-central-logs` |
+
+## 3. Verify your result
 
 Use the chapter’s checks before reloading rsyslog or enabling the timers. Confirm that each source sends a distinct heartbeat, that the collector sorts logs by host, and that local logging continues after cleanup.
 
