@@ -15,67 +15,77 @@ For your first run, prepare one guest and confirm you can sign in, use sudo, and
 
 ## AWS · Linux on Amazon EC2
 
-### 1. Plan the lab and its cost
+![AWS lab setup sequence: account, cost check, network, instance, connection](images/aws-setup.svg)
 
-Pick one AWS Region. List each host role, the image and CPU architecture it requires, and which hosts must be available at the same time. Use the chapter and Appendix B to size the guests and disks. For Chapter 25, use the chapter's RHEL 9 route and keep the prescribed IdM names, domain, and realm.
+### 1. Set up your AWS account and sign-in
 
-Use a dedicated lab account or an appropriately scoped identity in an account you control. Enable MFA, keep the root account for account administration, and avoid using production credentials or data in the lab. Estimate EC2, RHEL licensing, EBS, snapshots, IPv4 and data transfer before launching. Set an AWS Budget with alerts. Budget alerts can arrive after usage has accrued and should not be treated as a hard spending cap. [AWS Pricing Calculator](https://calculator.aws/) · [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)
+1. Open the [AWS Console](https://console.aws.amazon.com/). If you need an account, choose the signup option and finish email verification, the payment setup AWS presents, and any additional account verification. Some resources can incur charges even if your account has credits.
+2. Sign in once as the account owner to protect the account. Open **Security credentials → Multi-factor authentication** and register an MFA device. Save your account recovery information somewhere private.
+3. Use an administrator identity separate from the root account for the lab. For an account you manage, open **IAM Identity Center → Enable** if it is not already set up. In **Users**, add your day-to-day user and complete the invitation. In **AWS accounts**, select your lab account, choose **Assign users or groups**, pick that user, and assign a permission set approved for lab administration. Use the AWS access portal URL shown in IAM Identity Center to sign in as that user for the remaining steps. If someone else manages the account, ask them for the approved sign-in identity and permissions for the lab. Sign in with that identity before creating resources.
+4. From the menu in the top corner, choose a Region. Write it down. Keep the same Region open when you create the VPC, launch EC2 instances, or look for storage during cleanup.
 
-If this is your first AWS account, use the AWS signup flow, complete its verification and billing steps, then sign in to the console. Set up administrative access using [IAM Identity Center or an administrator role](https://docs.aws.amazon.com/IAM/latest/UserGuide/getting-started.html). Select your Region in the console header and keep it the same on the EC2, VPC and storage screens. Use the AWS account setup and billing pages to check your own plan and charges before launching.
+**Checkpoint:** You can sign in to the console with your lab identity, and the console shows the Region you selected.
 
-### 2. Create the lab network
+### 2. Plan the cost before you launch
 
-In the VPC console, create a dedicated VPC and subnet for the lab. Choose a CIDR that does not overlap your home network or other connected networks. Record your private address ranges. For a first single-host exercise using direct SSH, use a subnet with a route to an internet gateway and assign a public IPv4 address only to the host you need to reach. In EC2, create a lab security group with inbound TCP 22 restricted to your current public IP. Leave other inbound ports closed until a specific chapter requires a private flow.
+1. Start with **one instance**. Note its operating system, expected hours, instance type and disk size. For larger chapters, use the book's host inventory to count the instances that must be online together.
+2. Check the proposed charges for the instance, RHEL if applicable, EBS storage, and public IPv4. Include snapshots, NAT gateways, endpoints, or data transfer only if your design uses them. Use the [AWS Pricing Calculator](https://calculator.aws/) if you want a written estimate.
+3. In **Billing and Cost Management → Budgets**, create a cost budget, enter an amount you can accept, set an alert threshold, and add an email address you check. A budget alert is a notification, so you still need to stop or terminate resources yourself.
+4. Pick a tag such as **Project = LTP-00** and a clear instance name such as **ltp-00-ubuntu**. Use them to identify the resources at cleanup.
 
-For a multi-host exercise, keep the application, database and identity traffic on private addresses. Give each group of hosts security group rules scoped to the intended source security group or lab subnet and only the chapter's required ports. Plan administration through a restricted lab entry point or Systems Manager with its documented prerequisites. Private hosts still need an approved route to package repositories. Estimate any NAT or endpoint costs before creating those resources. [AWS VPC guide](https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html) · [EC2 security group rules](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-rules-reference.html)
+**Checkpoint:** You have an estimate, a budget alert, and a plan for when to shut down the lab.
 
-**Console example for your first guest.** In **VPC → Your VPCs → Create VPC**, choose **VPC and more**. Name the resources for your lab. Use a private IPv4 range that doesn't overlap a network you already use, such as 10.42.0.0/16 if that range is available. For this example choose one Availability Zone, one public subnet, zero private subnets, no NAT gateway and no VPC endpoints. Keep DNS resolution and DNS hostnames enabled. In the preview, confirm the public subnet's route table has a default IPv4 route to the internet gateway. This design is for the initial SSH guest. Follow the previous paragraph and your chapter's topology for a multi-host build.
+### 3. Build the network for one practice server
 
-In **EC2 → Security Groups → Create security group**, select that VPC. Under **Inbound rules**, choose **SSH** and **My IP**, then verify the displayed source is your current public IPv4 address with a /32 mask. From a VPN or a new network, the source address may change. Edit the rule to match your new address if needed. [Create a VPC](https://docs.aws.amazon.com/vpc/latest/userguide/create-vpc.html)
+1. Search for **VPC** in the AWS console. Choose **Your VPCs → Create VPC → VPC and more**.
+2. Name it **ltp-lab**. Select a private IPv4 CIDR that doesn't overlap another network you use. For an isolated example, use **10.42.0.0/16** if it is available.
+3. Choose **one Availability Zone**, **one public subnet**, **zero private subnets**, **no NAT gateway**, and **no VPC endpoints**. Keep DNS resolution and DNS hostnames enabled. Review the preview and create the VPC.
+4. Open the public subnet's associated route table. Look for a default IPv4 route, **0.0.0.0/0**, to the VPC's internet gateway. Write down the VPC and subnet names.
+5. In **EC2 → Security Groups → Create security group**, name it **ltp-ssh-admin** and select your new VPC. Add **SSH**, **TCP 22**, source **My IP**. Verify that the source is your own public IPv4 address with **/32**. Leave other inbound rules closed for this first guest.
+6. If your public IP changes, replace the rule with the current IP. For a browser connection through EC2 Instance Connect, use the separate source rule explained under that method below.
 
-### 3. Launch the first instance
+**Checkpoint:** You have a public subnet with an internet gateway route and a security group for your chosen SSH path. This is the first-guest network. For multi-host chapters, keep internal traffic on private IPs and add only the flows the chapter requires.
 
-1. Open **EC2 → Instances → Launch instances**. Name the instance for its role and tag it with your project number so you can find it during cleanup.
-2. Select the official Ubuntu Server 24.04 LTS image for Ubuntu chapters or a subscription-included RHEL 9 image for the RHEL route. Match the image and instance type to the CPU architecture required by the chapter. Check the publisher and cost shown before launch.
-3. Select or create a key pair if using SSH. Save the private key securely when creating it. Keep it outside your project repository.
-4. Select your lab VPC, subnet and role-specific security group. Set storage to the chapter's requirement and record which volumes are configured to delete on termination.
-5. Launch, then wait for the instance status checks. Record the AMI, Region, assigned private IP, guest role and administrative connection method in your lab notes. [Launch an EC2 instance](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-instance-wizard.html) · [RHEL on Amazon EC2](https://aws.amazon.com/linux/commercial-linux/faqs/rhel/)
+### 4. Launch your Linux guest
 
-For direct SSH, open **Network settings → Edit** on the launch screen. Select the lab VPC and its public subnet, enable **Auto-assign public IP**, and select the lab security group. Under **Key pair**, create or select your key. Choose the PEM format for OpenSSH. Under **Configure storage**, check the root disk size and the delete-on-termination setting before clicking **Launch instance**. On the instance details page, confirm the instance is running, the expected security group is attached, and **Public IPv4 address** is populated. The instance's private address is for traffic within the lab.
+1. Open **EC2 → Instances → Launch instances**. Enter your name and project tag.
+2. Under **Application and OS Images**, choose the official Ubuntu Server 24.04 LTS image for Ubuntu labs. For the Chapter 25 RHEL route, choose a subscription-included RHEL 9 image from the official listing. Check the publisher, architecture, and price displayed. An AMD64 or x86_64 image requires a matching instance type. ARM64 requires an ARM instance type.
+3. Under **Instance type**, select one that meets the chapter's CPU and memory needs. Review its pricing before moving on.
+4. Under **Key pair**, select a key you own or choose **Create new key pair**. Choose **PEM** for macOS Terminal, OpenSSH, or WSL. Choose **PPK** if you only plan to use PuTTY. You can also convert a PEM to PPK in PuTTYgen. Store the downloaded private key in a folder only you can access, outside Git and any shared folder. Keep it available for later sign-ins.
+5. Under **Network settings → Edit**, choose the lab VPC and public subnet. Enable **Auto-assign public IP** for this direct-SSH example and select the security group you made. If the chapter uses a private instance, use the chapter's private access route instead.
+6. Under **Configure storage**, choose the disk size the chapter calls for. Check whether the root volume deletes on termination. Review the launch summary, then choose **Launch instance**.
+7. Open the new instance's details. Wait for it to be **Running** and the status checks to pass. Record the instance ID, its public address, private address and image username. Ubuntu normally uses **ubuntu** and RHEL normally uses **ec2-user**. Confirm the image's username under **Connect**.
 
-### 4. Connect, verify and map the book's addresses
+**Checkpoint:** The console shows a healthy running guest and you know the address, username, and key you intend to use.
 
-For detailed client instructions, see [Connect to AWS from your terminal or SSH client](#connect-to-aws-from-your-terminal-or-ssh-client).
+### 5. Connect and check the machine you reached
 
-Use the **Connect** tab to confirm the login name and connection method for your image. If using SSH with a downloaded key, on macOS or Linux set its mode to 600, then connect with the instance's verified address and the image user:
+1. Pick one method in [the SSH client table below](#connect-to-aws-from-your-terminal-or-ssh-client).
+2. Open the connection and check the server fingerprint. In the EC2 console, select your instance and choose **Actions → Monitor and troubleshoot → Get system log**. If the image publishes the host fingerprint there, compare the entry for the same key type shown by your client. If the fingerprint is absent, use a trusted management or console path to confirm it before accepting.
+3. In the remote shell, run the guest checks in [Confirm that you reached the right guest](#confirm-that-you-reached-the-right-guest). On Ubuntu run **sudo apt update** to check package access, or use **sudo dnf makecache** on RHEL. Keep working from the guest only after you know which machine you reached.
+4. Follow the chapter when adding more hosts. Keep administrative access restricted and use private addresses between lab machines. For Chapter 25, follow **Optional AWS EC2 lab setup** and verify forward and reverse DNS and time synchronization before installing IdM.
 
-```bash
-chmod 600 /path/to/lab-key.pem
-ssh -i /path/to/lab-key.pem IMAGE_USER@INSTANCE_ADDRESS
-```
-
-Replace the sample values with your own. Confirm the host fingerprint through a trusted console or provider-supported method before accepting it. From the guest, run the readiness checks below. For multi-host work, record the private IP beside each hostname and test DNS and the required private connections from the host that will actually use them. Preserve the cloud-managed addressing unless the chapter's AWS instructions say otherwise. An EC2 security group and a guest firewall are separate controls. Check both if a documented service is unreachable. [Connect using SSH](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-linux-inst-ssh.html)
-
-For Chapter 25, follow **Optional AWS EC2 lab setup** before the hostname and identity installation steps. Verify private addresses, forward and reverse name resolution, and synchronized clocks before running the IdM installer. Resume with the book for the deployment, policy, failover and recovery exercises.
-
-On Windows, open PowerShell where your PEM file is stored. Run **ssh -V** to check for OpenSSH. If needed, enable the [Windows OpenSSH client](https://learn.microsoft.com/windows-server/administration/openssh/openssh_install_firstuse). Use the same SSH command shown above with a quoted Windows file path. If OpenSSH rejects the key permissions, restrict the PEM's Windows file permissions to your account before retrying. The standard Ubuntu image commonly uses **ubuntu**, and a RHEL image commonly uses **ec2-user**. Confirm the username in the Connect tab or image documentation.
-
-For the first connection, compare the SSH fingerprint with the one in **EC2 → Instances → Actions → Monitor and troubleshoot → Get system log** if the image reports it there. Compare the fingerprint for the same key type. If it is absent, obtain it through another trusted administrative console before accepting it. If it changes later, check whether the instance was replaced before changing your known host record. [Verify the Linux instance fingerprint](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connection-prereqs-general.html)
-
-| What you see | What to check |
+| If you see this | Check this first |
 | --- | --- |
-| SSH times out | Check the instance status, public address, subnet route to the internet gateway, source address in the security group, and whether your network permits TCP 22. For a private instance, check the intended administration path. |
-| Permission denied (publickey) | Confirm the image username, instance key pair and local PEM file. Keep the key private and retry with the correct identity. |
-| Guest signs in but package updates fail | Verify DNS and egress. Check that the private subnet has the package access route you planned. For subscription-included RHEL, check the enabled repositories with **dnf repolist**. |
-| The instances cannot reach a private service | Check the destination's private IP or DNS, the listening service, the allowed source and port in the destination security group, and the guest firewall. Run the chapter's connection check from the designated source instance. |
+| Connection timed out | Running state, public IPv4, subnet route, current **My IP** rule and whether your network permits TCP 22. |
+| Permission denied (publickey) | Image username, instance key pair and selected private key. |
+| Host key changed | Verify whether the guest was replaced and confirm its new fingerprint through a trusted path. |
+| Packages cannot download | DNS and egress from that guest. For RHEL check repository availability with **sudo dnf repolist**. |
+| A private service is unreachable | Destination private IP, whether the service listens, and both AWS security group and guest firewall rules. Test from the chapter's designated source host. |
 
-After you're connected, check repository access with **sudo apt update** on Ubuntu or **sudo dnf makecache** on RHEL. Review any errors before installing the chapter's packages.
+### 6. Clean up after you finish the project
 
-### 5. Close the AWS lab
+![AWS cleanup sequence: save evidence, terminate lab VMs, check resources and billing](images/aws-cleanup.svg)
 
-Run the book's cleanup first and save sanitized evidence. Then use your project tags and Region to find the disposable resources you created. Verify backups or evidence before terminating instances. Inspect EBS for retained volumes and snapshots, and check for reserved public IPs, NAT gateways or endpoints that you created for the lab. Delete or release only those lab resources when you no longer need them. Stopping an instance can leave storage and other charges in place. Recheck the inventory and billing dashboard after cleanup. [Terminate EC2 instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/terminating-instances.html)
+1. Finish the chapter's cleanup and save your sanitized results. Confirm the Region, project tag, and instance IDs before deleting anything.
+2. In **EC2 → Instances**, select only the disposable instances for this lab. Use **Instance state → Terminate instance** when you no longer need their disks. **Stop** is for a machine you intend to keep and can leave storage charges in place.
+3. In **EC2 → Volumes** and **Snapshots**, check for lab storage you no longer need. In **Elastic IPs**, release only addresses allocated to this lab after confirming no other system uses them.
+4. In the **VPC** console, check the lab for any NAT gateways or endpoints you added for later exercises. Delete only lab-owned resources you have finished using. If you want to remove the VPC, remove its lab dependencies first.
+5. Recheck your resource list and Billing and Cost Management. Cost data may take time to appear. Keep your budget alert active if you plan to return to AWS.
 
 ## Connect to AWS from your terminal or SSH client
+
+![SSH path from your laptop through the EC2 security group to the Linux guest](images/ssh-path.svg)
 
 Your laptop runs the SSH client. The Linux commands you type after signing in run on the EC2 instance. This means you can use the same laptop for a single Ubuntu guest or for a larger lab with separate cloud machines. Choose local VMs when they meet the chapter's requirements. Choose cloud hosts when you need more CPU, memory, disk, or independent machines than your computer can provide.
 
@@ -96,25 +106,25 @@ For direct SSH, collect the **public IPv4 address or DNS name**, the **image use
    ssh -i "$HOME/.ssh/ltp-aws.pem" ubuntu@PUBLIC_IPV4
    ~~~
 
-3. Verify the fingerprint when prompted. After login, run the guest checks below. Type **exit** to return to your Mac. [AWS OpenSSH connection guide](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-linux-inst-ssh.html)
+3. Verify the fingerprint when prompted. After login, run the guest checks below. Type **exit** to return to your Mac.
 
 ### macOS Termius
 
 1. Install Termius from its official site. In **Keychain**, import the private key for your lab. Use a local storage option if available, or choose Terminal if you prefer to keep the key out of an app's synchronization service.
 2. Create a host entry. Set a recognizable label, the EC2 public address, port **22**, and the image username. Select the imported key as the SSH credential.
-3. Connect, compare the host fingerprint with your trusted copy, then run the guest checks below. If authentication fails, check that the host entry uses the intended key and username. [Termius](https://termius.com/)
+3. Connect, compare the host fingerprint with your trusted copy, then run the guest checks below. If authentication fails, check that the host entry uses the intended key and username. [Download Termius](https://termius.com/download)
 
 ### Windows PuTTY
 
-1. Install the PuTTY suite from the download link in AWS's guide. If you already have a **.ppk** for this instance, use it. If you have a **.pem**, open **PuTTYgen → Load**, select **All Files** if needed, open the PEM, and use **Save private key** to write a PPK. Changing the file extension does not convert the key.
+1. Install the [PuTTY suite](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html). If you already have a **.ppk** for this instance, use it. If you have a **.pem**, open **PuTTYgen → Load**, select **All Files** if needed, open the PEM, and use **Save private key** to write a PPK. Changing the file extension does not convert the key.
 2. Open PuTTY. In **Session**, set the public address, port **22**, and connection type **SSH**. In **Connection → Data**, set the image username, or enter it when prompted.
-3. Under **Connection → SSH → Auth → Credentials**, browse for the **.ppk**. Select **Open**, confirm the server fingerprint, and run the guest checks. [AWS PuTTY and PuTTYgen instructions](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-linux-inst-from-windows.html)
+3. Under **Connection → SSH → Auth → Credentials**, browse for the **.ppk**. Select **Open**, confirm the server fingerprint, and run the guest checks.
 
 ### Windows MobaXterm
 
 1. Open MobaXterm and select **Session → SSH**. In **Remote host**, enter the public address. Enable **Specify username**, enter the image user, and use port **22**.
 2. Open **Advanced SSH settings**, enable **Use private key**, and select the lab PEM or PPK file. If the key is rejected, verify that the selected file is the private key paired with the instance.
-3. Start the session. Verify the server fingerprint and run the guest checks. Keep connection sharing and forwarding features off unless a chapter specifically needs them. [MobaXterm documentation](https://mobaxterm.mobatek.net/documentation.html)
+3. Start the session. Verify the server fingerprint and run the guest checks. Keep connection sharing and forwarding features off unless a chapter specifically needs them. [Download MobaXterm](https://mobaxterm.mobatek.net/download.html)
 
 ### Windows Ubuntu on WSL with OpenSSH
 
@@ -127,13 +137,13 @@ For direct SSH, collect the **public IPv4 address or DNS name**, the **image use
    ssh -i "$HOME/.ssh/ltp-aws.pem" ubuntu@PUBLIC_IPV4
    ~~~
 
-3. Confirm the EC2 fingerprint and run the guest checks. After **exit**, you are back in your local WSL shell. [Microsoft WSL documentation](https://learn.microsoft.com/windows/wsl/)
+3. Confirm the EC2 fingerprint and run the guest checks. After **exit**, you are back in your local WSL shell.
 
 ### Browser EC2 Instance Connect
 
 1. In the EC2 console, choose the Region, select the running guest, and open **Connect → EC2 Instance Connect**. Check that the image supports Instance Connect, the required guest software is installed, and your AWS identity has permission to connect.
 2. For the console's public-IP method, the instance needs a public address and inbound SSH from the regional EC2 Instance Connect service. The direct-SSH **My IP** rule alone does not allow this browser path. Use AWS's documented regional managed prefix list where available. A private instance instead needs the configured private connection path, such as an EC2 Instance Connect Endpoint, with its own prerequisites. Avoid opening SSH to everyone.
-3. Confirm the image username and choose **Connect**. A browser shell opens when the prerequisites are met. Use the guest checks below. [Instance Connect prerequisites](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-connect-prerequisites.html) · [Console connection steps](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-connect-methods.html)
+3. Confirm the image username and choose **Connect**. A browser shell opens when the prerequisites are met. Use the guest checks below.
 
 ### Confirm that you reached the right guest
 
@@ -148,7 +158,7 @@ Compare the hostname, account, OS and private address with the role you wrote do
 
 ## macOS · Ubuntu Server in UTM
 
-1. In **About This Mac**, identify Apple silicon or Intel. Download the Ubuntu Server 24.04 LTS ARM64 ISO for Apple silicon or AMD64 for Intel. Install UTM from its official site. [UTM documentation](https://docs.getutm.app/) · [Ubuntu Server downloads](https://ubuntu.com/download/server)
+1. In **About This Mac**, identify Apple silicon or Intel. Download the Ubuntu Server 24.04 LTS ARM64 ISO for Apple silicon or AMD64 for Intel. [Download UTM](https://mac.getutm.app/) and install it. [Ubuntu Server downloads](https://ubuntu.com/download/server)
 2. In UTM, create a Linux VM using hardware virtualization with the matching ISO. Assign CPU, RAM and disk space using the chapter's requirements. Keep the VM console available.
 3. Boot the installer. Confirm the destination is the VM's virtual disk, create a named administrator, and install OpenSSH when the selected chapter requires it. Eject the ISO and reboot into the installed system.
 4. Start with shared networking for package downloads. If the chapter requires independent machines or an isolated service network, create the required guests and use the matching virtual network mode. Verify reachability from each intended guest. Copy or checkpoint the clean VM using a recovery method supported by your UTM setup, then verify that you can boot the recovery copy before using it in a failure exercise.
@@ -163,7 +173,7 @@ Compare the hostname, account, OS and private address with the role you wrote do
    ```
 
 2. Open Virtual Machine Manager and connect to the system QEMU/KVM session. Create a guest from the Ubuntu Server 24.04 LTS ISO that matches your host CPU. Size the VM for the chapter. Install Ubuntu on the guest's virtual disk, then reboot and confirm console access.
-3. Use the default NAT network for the first guest when appropriate. For multi-host work, create or select the chapter's private lab network and attach each guest as required. Check guest names, addresses, reachability and recovery points before starting. On other Linux distributions, follow the host distribution's libvirt setup. [Ubuntu libvirt guide](https://documentation.ubuntu.com/server/how-to/virtualisation/libvirt/)
+3. Use the default NAT network for the first guest when appropriate. For multi-host work, create or select the chapter's private lab network and attach each guest as required. Check guest names, addresses, reachability and recovery points before starting. On other Linux distributions, follow the host distribution's libvirt setup.
 
 ### Finish an Ubuntu Server installation on macOS or Linux
 
@@ -184,10 +194,10 @@ If the installer will not boot, check that the ISO matches the guest CPU archite
    ```
 
 2. Restart Windows if prompted. Open the distribution and create your Linux user. Run `wsl --list --verbose` in PowerShell and confirm version 2. Use the exact distribution name listed if it differs.
-3. Store lab work under your Linux home directory. Where an exercise calls for systemd, check the PID 1 command below. If needed, follow Microsoft's systemd instructions, save your work in all WSL sessions, run `wsl --shutdown` in PowerShell and reopen Ubuntu.
-4. For a guest reboot, independent network and storage exercises, or a chapter with several hosts, use full VMs. Reopening WSL does not demonstrate the book's VM recovery checks. [Install WSL](https://learn.microsoft.com/windows/wsl/install) · [Use systemd with WSL](https://learn.microsoft.com/windows/wsl/systemd)
+3. Store lab work under your Linux home directory. Where an exercise calls for systemd, check the PID 1 command below. If PID 1 is not systemd, use the systemd steps below.
+4. For a guest reboot, independent network and storage exercises, or a chapter with several hosts, use full VMs. Reopening WSL does not demonstrate the book's VM recovery checks.
 
-On first launch, Ubuntu asks you to create a Linux username and password. To reopen it later from PowerShell, use **wsl -d Ubuntu-24.04** or replace the name with the one from **wsl --list --verbose**. To open the Linux home directory in the shell, run **cd ~** from Ubuntu. If WSL setup says virtualization is unavailable, confirm that your computer supports it and that it is enabled, then follow [Microsoft's WSL troubleshooting guide](https://learn.microsoft.com/windows/wsl/troubleshooting). For systemd, check PID 1 first. If it is not systemd, update WSL and follow the linked systemd guide to set **systemd=true** in the **[boot]** section of **/etc/wsl.conf** before restarting WSL.
+On first launch, Ubuntu asks you to create a Linux username and password. To reopen it later from PowerShell, use **wsl -d Ubuntu-24.04** or replace the name with the one from **wsl --list --verbose**. To open the Linux home directory in the shell, run **cd ~** from Ubuntu. If WSL setup says virtualization is unavailable, confirm that your computer supports it and that it is enabled, then follow. For systemd, check PID 1 first. If it is not systemd, update WSL and follow the linked systemd guide to set **systemd=true** in the **[boot]** section of **/etc/wsl.conf** before restarting WSL.
 
 ## Readiness checks before you open the project
 
