@@ -2,6 +2,8 @@
 
 Follow **Chapter 4** of *Linux Through Projects*. You’ll harden an isolated Ubuntu server and check that an authorized administrator can still reach it. Use the book for the actual SSH and firewall settings, failure exercises, and rollback commands.
 
+Think of the three checks as answering different questions. The baseline records what was there before you changed anything. The audit and tests check the settings on the server. A new SSH session from the lab client checks whether an administrator can actually get through after the changes.
+
 ## 1. Prepare your lab
 
 1. Open the VM console so you have a way back in if a network setting interrupts SSH. Take the recovery point described in Chapter 4.
@@ -47,7 +49,11 @@ chmod u+x tests/security-tests.sh
 sudo env LC_ALL=C bash tests/security-tests.sh
 ~~~
 
-If you chose the **key-only** policy in Section 4.9, run the command with **--key-only** at the end after checking syntax and setting permissions. Use the option that matches the policy you chose.
+If you chose the **key-only** policy in Section 4.9, use this command **instead of** the default test command after checking syntax and setting permissions. This option also checks that password and keyboard-interactive SSH authentication are disabled.
+
+~~~bash
+sudo env LC_ALL=C bash tests/security-tests.sh --key-only
+~~~
 
 Both scripts use Bash. A successful **bash -n** shows that Bash could parse the file. The script’s output and the chapter’s checks tell you how the configured system behaves.
 
