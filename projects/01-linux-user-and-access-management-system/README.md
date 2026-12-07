@@ -1,14 +1,59 @@
 # Project 01 · Linux User & Access Management System
 
-Use these files with Chapter 3. Use the isolated Ubuntu Server 24.04 LTS administration guest prepared in Section 3.5. Work as the named lab administrator and keep console access and a recovery point available.
+Follow Chapter 3 of *Linux Through Projects*. Start on the isolated Ubuntu Server administration VM prepared in Section 3.5. Sign in as the named lab administrator. Keep the console and recovery point available.
 
-Build the groups, users, and directories in the chapter before running the checks below. Place the downloaded files under `~/linux-user-access-management` at the relative paths shown.
+## What you’ll build
 
-| Book step | Download and relative lab path | What to verify |
+You’ll create departmental users and groups, control access to shared directories, delegate limited administrative tasks, and configure SSH. At the end, use Chapter 3’s access matrix to check both a permitted action and an action Linux should deny.
+
+1. Follow Sections 3.3–3.5 to understand the accounts and prepare the server.
+2. Follow Sections 3.6–3.12 to build the groups, users, permissions, administrative rules, and SSH access. The scripts below use the names and paths set up in those sections.
+3. Use the three companion files at the steps indicated below. Run them in chapter order.
+4. Complete the chapter’s failure exercises, final checks, and cleanup. Record sanitized results for your portfolio.
+
+## Find your script
+
+| Chapter step | Open this file on GitHub and use **Raw** to copy the script | What to look for |
 | --- | --- | --- |
-| 3.13 Automating User Provisioning and Deprovisioning | [scripts/provision-lab-user.sh](scripts/provision-lab-user.sh) | The lab account has the intended group and home directory, its password stays locked, and a duplicate run is refused. |
-| 3.15 Testing Authorized and Unauthorized Operations | [tests/test-access.sh](tests/test-access.sh) | The intended accounts can perform allowed operations, and the test confirms the expected denials. |
+| 3.13 · Automating User Provisioning and Deprovisioning | [scripts/provision-lab-user.sh](scripts/provision-lab-user.sh) | Check the lab account’s identity and group. A retry should refuse to create a duplicate. |
+| 3.14 · Implementing Access Auditing | [scripts/access-audit.sh](scripts/access-audit.sh) | Compare the accounts, groups, directory permissions, and delegated privileges with the chapter. |
+| 3.15 · Testing Authorized and Unauthorized Operations | [tests/test-access.sh](tests/test-access.sh) | After the chapter creates the test files, expect ten PASS lines, including the expected denials. |
 
-For Section 3.14, follow the book to create the access-audit script. Finish the chapter’s cleanup after recording your results.
+## Copy a script into your lab terminal
 
-Run the checks as directed in Chapter 3. Compare what each lab user can access with the chapter’s access matrix.
+1. Open the terminal connected to your Ubuntu lab VM. Run **hostname** and **whoami** to confirm the machine and account. Then enter the project directory created in Section 3.5:
+
+   ~~~bash
+   cd ~/linux-user-access-management
+   pwd
+   ~~~
+
+2. At the chapter step, open its script link in the table. Select **Raw** and copy the file from the first line, **#!/usr/bin/env bash**, through the last line. If you are copying from a command panel in the book, leave the surrounding **cat** command and closing **BASH** marker out of the editor.
+3. Open the destination shown in the table using either editor. This example is for Section 3.13. At the later steps, replace **scripts/provision-lab-user.sh** with the exact path in the table.
+
+   - **nano:** Run **nano scripts/provision-lab-user.sh**. Paste the script into the editor. Press **Ctrl+O**, then **Enter** to save, and **Ctrl+X** to exit.
+   - **vi:** Run **vi scripts/provision-lab-user.sh**. On a blank file, press **i** to enter insert mode. Paste the script, press **Esc**, type **:wq**, and press **Enter**. If the file already contains text, review it before replacing it. Paste one complete copy of the script.
+
+4. Back at the shell, check the file before running it. An empty result from **bash -n** means Bash found no syntax errors. Fix any reported problem before continuing.
+
+   ~~~bash
+   head -n 1 scripts/provision-lab-user.sh
+   bash -n scripts/provision-lab-user.sh
+   ~~~
+
+5. Follow the chapter’s run command. In this project the book uses **bash path/to/script**, which reads the file without needing an execute bit. If you want to launch a script directly with **./**, give your own account permission to execute it first. Use either invocation once for the initial run.
+
+   ~~~bash
+   # Book method
+   bash scripts/provision-lab-user.sh
+   ~~~
+
+   ~~~bash
+   # Alternative direct invocation
+   chmod u+x scripts/provision-lab-user.sh
+   ./scripts/provision-lab-user.sh
+   ~~~
+
+6. Run as the named lab administrator. The scripts prompt for **sudo** internally when required. Follow the chapter for expected results, what to investigate if a check fails, and when to move to the next step.
+
+If the editor reports **No such file or directory**, check **pwd** and repeat the workspace setup from Section 3.5. If direct execution reports **Permission denied**, check the saved file's permissions or use the book's **bash** invocation. Keep credentials, private keys, and unredacted lab reports out of your public repository.
