@@ -41,7 +41,7 @@ For your first run, prepare one guest and confirm you can sign in, use sudo, and
 2. Name it **ltp-lab**. Select a private IPv4 CIDR that doesn't overlap another network you use. For an isolated example, use **10.42.0.0/16** if it is available.
 3. Choose **one Availability Zone**, **one public subnet**, **zero private subnets**, **no NAT gateway**, and **no VPC endpoints**. Keep DNS resolution and DNS hostnames enabled. Review the preview and create the VPC.
 4. Open the public subnet's associated route table. Look for a default IPv4 route, **0.0.0.0/0**, to the VPC's internet gateway. Write down the VPC and subnet names.
-5. In **EC2 → Security Groups → Create security group**, name it **ltp-ssh-admin** and select your new VPC. Add **SSH**, **TCP 22**, source **My IP**. Verify that the source is your own public IPv4 address with **/32**. Leave other inbound rules closed for this first guest.
+5. In **EC2 → Security Groups → Create security group**, name it **ltp-ssh-admin** and select your new VPC. Add **SSH**, **TCP 22**, source **My IP**. Verify that the source is your own public IPv4 address with **/32**. If you choose **Custom** instead of **My IP**, enter the public IPv4 address of the internet connection your computer is using, followed by **/32** (for example, **203.0.113.10/32**). Replace the example with your address. This field is for your computer’s public IP. Leave other inbound rules closed for this first guest.
 6. If your public IP changes, replace the rule with the current IP. For a browser connection through EC2 Instance Connect, use the separate source rule explained under that method below.
 
 **Checkpoint:** You have a public subnet with an internet gateway route and a security group for your chosen SSH path. This is the first-guest network. For multi-host chapters, keep internal traffic on private IPs and add only the flows the chapter requires.
@@ -93,6 +93,8 @@ Your laptop runs the SSH client. The Linux commands you type after signing in ru
 | --- | --- |
 | macOS | [Terminal with OpenSSH](#macos-terminal-with-openssh), [Termius](#macos-termius), or [EC2 Instance Connect](#browser-ec2-instance-connect) |
 | Windows | [PuTTY](#windows-putty), [MobaXterm](#windows-mobaxterm), [OpenSSH in Ubuntu on WSL](#windows-ubuntu-on-wsl-with-openssh), Windows Terminal with OpenSSH as described above, or [EC2 Instance Connect](#browser-ec2-instance-connect) |
+
+**Where to enter the EC2 public IP:** In **EC2 → Instances**, select your instance and copy **Public IPv4 address** from its details. Replace **PUBLIC_IPV4** in the example commands with that address, or paste it into the **Host** or **Remote host** field in your SSH app. This is the instance’s public IP. The security group’s **My IP** field uses your computer’s public IP instead.
 
 For direct SSH, collect the **public IPv4 address or DNS name**, the **image username**, and the **private key for the EC2 key pair selected at launch**. The usual image usernames are **ubuntu** for Ubuntu and **ec2-user** for RHEL. Check the EC2 Connect tab for the image you selected. Use TCP port 22 unless your project says otherwise. The security group must permit SSH from your current public address. Check the server fingerprint against a trusted source before accepting it in any client.
 
