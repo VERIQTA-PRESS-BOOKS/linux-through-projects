@@ -4,12 +4,19 @@
 
 Use these files with Chapter 8. Use the project's Ubuntu Server lab with systemd. Work as the learner account specified by the chapter and keep the workspace path used in the book.
 
+You’ll build a monitor that captures machine health and a report that helps you interpret it. Start with the manual run in Chapter 8 so you know what a successful run looks like before you depend on the schedule.
+
 ## 2. Use the companion files
 
-When you reach **Build a Human-Readable Health Report**, copy [health-report.sh](scripts/health-report.sh) to `~/linux-server-monitoring/scripts/health-report.sh`. Follow the chapter's permissions and execution steps. Check that the report includes memory, inode usage, failed systemd units and the end-of-report marker. Save the output to the reports directory if you are collecting evidence. Review journal excerpts before sharing them.
+| Book step | Download | Destination |
+| --- | --- | --- |
+| Phase 10, Build the Main Monitoring Script | [server-monitor.sh](scripts/server-monitor.sh) | `~/linux-server-monitoring/scripts/server-monitor.sh` |
+| Build a Human-Readable Health Report | [health-report.sh](scripts/health-report.sh) | `~/linux-server-monitoring/scripts/health-report.sh` |
+
+Work on the Ubuntu lab host. At Phase 10, open `nano ~/linux-server-monitoring/scripts/server-monitor.sh` or use `vi` with the same path. Paste the complete script and save. Run `bash -n ~/linux-server-monitoring/scripts/server-monitor.sh` to catch syntax errors. Use the chapter’s permission and run commands after its configuration is in place. Repeat the same edit and syntax-check process for `health-report.sh` when you reach the report section.
+
+When you use `nano`, press Ctrl+O, Enter and then Ctrl+X to save and exit. In `vi`, press `i` to enter insert mode before pasting. To save and exit, press Esc, type `:wq` and press Enter.
 
 ## 3. Verify your result
 
-At **Phase 10, Build the Main Monitoring Script**, copy [server-monitor.sh](scripts/server-monitor.sh) to `~/linux-server-monitoring/scripts/server-monitor.sh`. Run it only after completing the chapter's workspace and configuration steps. Use the chapter's monitoring checks before setting up the schedule.
-
-Observe a scheduled run, then verify the five-minute schedule in the chapter before completing the failure exercises and cleanup.
+Check the manual monitor result before enabling the schedule. Observe a scheduled run using the chapter’s five-minute check, then complete its failure exercises and cleanup. When you build the health report, look for memory, inode usage, failed systemd units and the end-of-report marker. Review journal excerpts before sharing them.
