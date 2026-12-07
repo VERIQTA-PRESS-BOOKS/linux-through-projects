@@ -1,6 +1,188 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="762" height="644" viewBox="0 0 762 644" role="img" aria-labelledby="title desc">
-<title id="title">Enterprise Linux capstone lab topology</title><desc id="desc">Users reach LB01, then WEB01 and WEB02, then APP01 and APP02. The application tier connects to DB01, which replicates to DB02. ADMIN01, OBS01, BACKUP01 and DR01 provide management, monitoring, backup and recovery.</desc>
-<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#31644e"/></marker></defs>
-<style>text{font-family:Arial,sans-serif;text-anchor:middle;fill:#173F32} .label{font-size:19px;font-weight:bold} .detail{font-size:15px;fill:#263238}</style>
-<rect x="12" y="12" width="450" height="620" rx="12" fill="#fff" stroke="#b7cdbd" stroke-width="1.5"/><rect x="480" y="12" width="270" height="620" rx="12" fill="#fff" stroke="#b7cdbd" stroke-width="1.5"/><text x="237" y="43" class="label">Service and data paths</text><text x="615" y="43" class="label">Management and recovery</text><path d="M237 103 V127" fill="none" stroke="#31644e" stroke-width="2" marker-end="url(#arrow)"/><path d="M237 179 V197 H124 V218" fill="none" stroke="#31644e" stroke-width="2" marker-end="url(#arrow)"/><path d="M237 197 H350 V218" fill="none" stroke="#31644e" stroke-width="2" marker-end="url(#arrow)"/><path d="M124 270 V289 H237 V309 H124 V327" fill="none" stroke="#31644e" stroke-width="2" marker-end="url(#arrow)"/><path d="M350 270 V289 H237" fill="none" stroke="#31644e" stroke-width="2"/><path d="M237 309 H350 V327" fill="none" stroke="#31644e" stroke-width="2" marker-end="url(#arrow)"/><path d="M124 379 V398 H237 V426" fill="none" stroke="#31644e" stroke-width="2" marker-end="url(#arrow)"/><path d="M350 379 V398 H237" fill="none" stroke="#31644e" stroke-width="2"/><path d="M237 479 V524" fill="none" stroke="#31644e" stroke-width="2" marker-end="url(#arrow)"/><rect x="99" y="58" width="276" height="45" rx="9" fill="#edf5ef" stroke="#173F32" stroke-width="1.5"/><text x="237.0" y="85" class="label">Users</text><rect x="99" y="127" width="276" height="52" rx="9" fill="#d7ebdb" stroke="#173F32" stroke-width="1.5"/><text x="237.0" y="148" class="label">LB01</text><text x="237.0" y="166" class="detail">NGINX · 192.168.56.20</text><rect x="24" y="218" width="200" height="52" rx="9" fill="#edf5ef" stroke="#173F32" stroke-width="1.5"/><text x="124.0" y="239" class="label">WEB01</text><text x="124.0" y="257" class="detail">NGINX · 192.168.56.31</text><rect x="250" y="218" width="200" height="52" rx="9" fill="#edf5ef" stroke="#173F32" stroke-width="1.5"/><text x="350.0" y="239" class="label">WEB02</text><text x="350.0" y="257" class="detail">NGINX · 192.168.56.32</text><rect x="24" y="327" width="200" height="52" rx="9" fill="#edf5ef" stroke="#173F32" stroke-width="1.5"/><text x="124.0" y="348" class="label">APP01</text><text x="124.0" y="366" class="detail">Commerce API · :8080</text><rect x="250" y="327" width="200" height="52" rx="9" fill="#edf5ef" stroke="#173F32" stroke-width="1.5"/><text x="350.0" y="348" class="label">APP02</text><text x="350.0" y="366" class="detail">Commerce API · :8080</text><rect x="99" y="426" width="276" height="53" rx="9" fill="#edf5ef" stroke="#173F32" stroke-width="1.5"/><text x="237.0" y="447" class="label">DB01</text><text x="237.0" y="465" class="detail">PostgreSQL primary · :5432</text><rect x="99" y="524" width="276" height="53" rx="9" fill="#edf5ef" stroke="#173F32" stroke-width="1.5"/><text x="237.0" y="545" class="label">DB02</text><text x="237.0" y="563" class="detail">PostgreSQL standby</text><text x="325" y="506" class="detail">WAL replication</text><text x="237" y="606" class="detail">Isolated lab network: 192.168.56.0/24</text><rect x="496" y="58" width="238" height="57" rx="9" fill="#edf5ef" stroke="#173F32" stroke-width="1.5"/><text x="615.0" y="79" class="label">ADMIN01</text><text x="615.0" y="97" class="detail">Ansible and SSH</text><rect x="496" y="151" width="238" height="57" rx="9" fill="#edf5ef" stroke="#173F32" stroke-width="1.5"/><text x="615.0" y="172" class="label">OBS01</text><text x="615.0" y="190" class="detail">Prometheus, Loki, Grafana</text><text x="615" y="233" class="detail">Node Exporter metrics</text><text x="615" y="254" class="detail">Alloy journal collection</text><rect x="496" y="331" width="238" height="57" rx="9" fill="#edf5ef" stroke="#173F32" stroke-width="1.5"/><text x="615.0" y="352" class="label">BACKUP01</text><text x="615.0" y="370" class="detail">Backup repository</text><rect x="496" y="460" width="238" height="57" rx="9" fill="#edf5ef" stroke="#173F32" stroke-width="1.5"/><text x="615.0" y="481" class="label">DR01</text><text x="615.0" y="499" class="detail">Recovery target</text><path d="M615 388 V460" fill="none" stroke="#31644e" stroke-width="2" marker-end="url(#arrow)"/><text x="615" y="310" class="detail">Database and configuration</text><text x="678" y="427" class="detail">Restore</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 650" role="img" aria-labelledby="title description">
+<title id="title">Enterprise Linux Infrastructure Architecture</title>
+<desc id="description">Clients reach LB01, which forwards to WEB01 and WEB02. The web tier reaches APP01 and APP02, which use DB01. DB02 connects to DB01 for WAL replication. Administration, observability, backups and disaster recovery surround the service tiers.</desc>
+<defs>
+  <linearGradient id="green" x2="0" y2="1"><stop stop-color="#078446"/><stop offset=".3" stop-color="#004a2e"/><stop offset="1" stop-color="#002b20"/></linearGradient>
+  <linearGradient id="screen" x2="1" y2="1"><stop stop-color="#92dcff"/><stop offset=".7" stop-color="#148de9"/><stop offset="1" stop-color="#07426f"/></linearGradient>
+  <linearGradient id="metal" x2="1" y2="1"><stop stop-color="#63768d"/><stop offset="1" stop-color="#091522"/></linearGradient>
+  <linearGradient id="cylinder"><stop stop-color="#058b9c"/><stop offset="1" stop-color="#001529"/></linearGradient>
+  <marker id="arrow" viewBox="0 0 10 10" markerWidth="3.8" markerHeight="3.8" refX="8.8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#00693d"/></marker>
+    <g id="server">
+    <path d="M1 14L28 1l16 9-26 14Z" fill="url(#metal)"/>
+    <path d="M1 14l17 10v35L1 49Z" fill="#071827" stroke="#204357"/>
+    <path d="M18 24l26-14v37L18 59Z" fill="#081520"/>
+    <path d="M4 24l10 5m-10 3 10 5m-10 3 10 5" stroke="#008d86" stroke-width="1.6"/>
+    <ellipse cx="9" cy="48" rx="1.4" ry="1.9" fill="#35c8a3"/>
+  </g>
+    <g id="gear">
+    <path d="M12 0h6l1 4 3 1 4-1 3 5-3 3v4l3 3-3 5-4-1-3 1-1 4h-6l-1-4-3-1-4 1-3-5 3-3v-4L1 9l3-5 4 1 3-1Z" fill="currentColor"/>
+    <circle cx="15" cy="14" r="5.7" fill="#f5fbfa"/>
+  </g>
+  <g id="database" stroke="#d9f5fc" stroke-width="1.3">
+    <path d="M3 6v20c0 7 24 7 24 0V6Z" fill="url(#cylinder)"/><ellipse cx="15" cy="6" rx="12" ry="5" fill="url(#cylinder)"/>
+    <path d="M3 13c0 6 24 6 24 0m-24 7c0 6 24 6 24 0" fill="none"/>
+  </g>
+          <g id="chart"><rect x="1" y="3" width="28" height="24" rx="3" fill="#00402d"/><path d="M5 19l5-6 4 4 5-9 5 4" fill="none" stroke="#e7f7ee" stroke-width="1.8"/></g>
+  <g id="search" fill="none" stroke="#00352b" stroke-width="3.5"><circle cx="11" cy="11" r="8"/><path d="M17 17l11 11"/></g>
+      <g id="file"><path d="M5 2h17l10 9v29H5Z" fill="#061b3a"/><path d="M22 2v10h10M10 17h16m-16 6h16m-16 6h16m-16 6h12" fill="none" stroke="#e8f4fa" stroke-width="2"/></g>
+      <g id="flame"><circle cx="19" cy="19" r="19" fill="#fa3318"/><path d="M20 5c2 7 8 10 7 17-1 5-4 7-8 7-6 0-9-4-9-8 0-4 3-8 5-10-1 5 1 6 2 6 2 0 5-5 3-12Z" fill="white"/><path d="M10 30h18m-15 3h12" stroke="white" stroke-width="2"/></g>
+</defs>
+<style>text{font-family:Arial,sans-serif;fill:#101a46}.white{fill:#fff;font-weight:bold}.bold{font-weight:bold}</style>
+<defs>
+<g id="cpu"><rect x="6" y="6" width="23" height="23" rx="3" fill="#111d34"/><rect x="11" y="11" width="13" height="13" rx="2" fill="#d5e4f4"/><path d="M10 1v5m5-5v5m5-5v5m5-5v5M10 29v5m5-5v5m5-5v5m5-5v5M1 10h5m-5 5h5m-5 5h5m-5 5h5m23-15h5m-5 5h5m-5 5h5m-5 5h5" stroke="#111d34" stroke-width="2"/></g>
+<g id="ram"><rect x="0" y="6" width="40" height="21" rx="3" fill="#063e34"/><path d="M5 25v4m6-4v4m6-4v4m6-4v4m6-4v4m6-4v4" stroke="#dfb541" stroke-width="2"/><path d="M4 11h7v10H4zm10 0h7v10h-7zm10 0h7v10h-7zm10 0h3v10h-3z" fill="#14b991"/></g>
+<g id="network" fill="#101845"><path d="M17 11v8H5v6m12-6h12v6m-12-6v6" stroke="#18224b" stroke-width="2" fill="none"/><rect x="11" y="0" width="12" height="12" rx="3"/><rect x="0" y="24" width="10" height="9" rx="2"/><rect x="12" y="24" width="10" height="9" rx="2"/><rect x="24" y="24" width="10" height="9" rx="2"/></g>
+<g id="terminal"><rect width="32" height="31" rx="4" fill="#003b2b"/><path d="m7 9 7 6-7 6m10 0h8" stroke="#e6f9ed" fill="none" stroke-width="2"/></g>
+<g id="bars"><path d="M2 23v-6h5v6m3 0V12h5v11m3 0V7h5v16m3 0V2h5v21" fill="currentColor"/></g>
+<g id="gauge"><path d="M8 48a30 30 0 1 1 52 0M13 39l7-3m-4-14 7 5m3-15 4 8m10-9-2 8m15-1-6 7m12 6-8 4" fill="none" stroke="#e6fff1" stroke-width="3"/><path d="M35 38l21-24-14 27Z" fill="#e6fff1"/><circle cx="39" cy="40" r="5" fill="#e6fff1"/></g>
+</defs>
+<defs>
+<marker id="red-arrow" viewBox="0 0 10 10" markerWidth="5" markerHeight="5" refX="8.8" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#f53432"/></marker>
+<g id="laptop"><rect x="3" width="41" height="27" rx="3" fill="#071d35"/><rect x="6" y="3" width="35" height="21" rx="1" fill="url(#screen)"/><path d="M3 26h41l5 6H0Z" fill="#071d35"/></g>
+<g id="person" fill="#0a1c34"><circle cx="20" cy="10" r="9"/><path d="M4 44V29q0-8 11-10l5 6 5-6q11 2 11 10v15Z"/></g>
+<g id="sirena"><path d="M8 34l4-18a12 12 0 0 1 24 0l4 18Z" fill="#ff302f" stroke="#fff" stroke-width="2"/><path d="M11 34h27l4 5H7Z" fill="#182232" stroke="#fff" stroke-width="1.5"/><path d="M17 26l2-10m-14 0 5 2m30 0 5-2M7 7l5 4m25 0 5-4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+<g id="globe" fill="none" stroke="#101a46" stroke-width="2.4"><circle cx="18" cy="18" r="15"/><ellipse cx="18" cy="18" rx="7" ry="15"/><path d="M4 18h28M7 10h22M7 26h22"/></g>
+<g id="graf"><path d="M27 9l4-3 3 8 5 3-4 5 1 6-7 2-4 7-6-4-6 1-2-5-6-2 2-7-4-4 5-4 1-6 7 1 5-6Z" fill="#ff681b"/><path d="M12 23c0-10 17-13 18-2 1 7-10 8-10 2 0-3 4-3 4 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g>
+</defs>
+<defs>
+<linearGradient id="cloud-color" x2="0" y2="1"><stop stop-color="#26d77b"/><stop offset="1" stop-color="#007842"/></linearGradient>
+<g id="cloud"><path d="M9 37c-12-1-12-17-2-20 0-6 6-10 12-9 5-10 20-10 25 1 8-2 15 4 15 11 12 1 13 17 2 17Z" fill="currentColor" stroke="#e5fff3" stroke-width="2"/></g>
+<g id="monitor"><rect x="2" y="1" width="43" height="27" rx="2" fill="#061728"/><rect x="5" y="4" width="37" height="21" fill="url(#screen)"/><path d="M20 28h7v5h6v3H14v-3h6Z" fill="#061728"/></g>
+<g id="phone"><rect width="17" height="30" rx="3" fill="#051724"/><rect x="2.5" y="3" width="12" height="23" fill="url(#screen)"/><circle cx="8.5" cy="28" r="1" fill="#3db7ff"/></g>
+<g id="folder"><path d="M1 8V5q0-2 2-2h9l4 4h15v18H1Z" fill="#00783d"/><rect x="1" y="9" width="30" height="19" rx="2" fill="#0ab85d"/></g>
+<g id="loki" fill="#f88a13"><path d="M1 2h5v24H1zm8 0h5v24H9zm8 6h5v18h-5zm8 10h5v8h-5zM1 29h29v4H1z"/></g>
+<g id="alloy" fill="none" stroke="#008ab9" stroke-width="3"><circle cx="11" cy="22" r="8"/><circle cx="26" cy="22" r="8"/><circle cx="18.5" cy="10" r="8"/></g>
+<g id="pg"><path d="M6 5q-6 0-5 9 2 14 9 12l2 8q5 5 10 0l3-12q8 6 11-7 2-12-8-11Q17 0 6 5Z" fill="#046c9d" stroke="#fff" stroke-width="2"/><path d="M12 8q-5 7-2 15m12-14q5 8 1 15m-4-10v13q-1 6 4 5" fill="none" stroke="#fff" stroke-width="1.5"/><circle cx="11" cy="13" r="1" fill="#fff"/><circle cx="25" cy="13" r="1" fill="#fff"/></g>
+<marker id="blue-tip" viewBox="0 0 10 10" markerWidth="5" markerHeight="5" refX="8.8" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#056486"/></marker>
+</defs>
+<rect x="160" y="7" width="680" height="55" rx="8" fill="url(#green)" stroke="#087442" stroke-width="1.2"/>
+<use href="#cloud" transform="translate(201 12) scale(0.98)" color="#0bbc61"/>
+<use href="#server" transform="translate(239 17) scale(0.66)" color="#061c38"/>
+<text x="544" y="42" font-size="24" text-anchor="middle" class="white">Enterprise Linux Infrastructure Architecture</text>
+<rect x="395" y="68" width="210" height="59" rx="6" fill="#f7fbf9" stroke="#087442" stroke-width="1.2"/>
+<rect x="395" y="68" width="210" height="19" rx="6" fill="url(#green)" stroke="#087442" stroke-width="1.2"/>
+<path d="M396 86h208" stroke="#005034" stroke-width="1"/>
+<text x="500.0" y="82.0" font-size="14" text-anchor="middle" class="white">Clients / Users</text>
+<rect x="46" y="118" width="223" height="159" rx="6" fill="#f7fbf9" stroke="#087442" stroke-width="1.2"/>
+<rect x="46" y="118" width="223" height="24" rx="6" fill="url(#green)" stroke="#087442" stroke-width="1.2"/>
+<path d="M47 141h221" stroke="#005034" stroke-width="1"/>
+<text x="157.5" y="134.5" font-size="14" text-anchor="middle" class="white">Administration &amp; Automation</text>
+<rect x="352" y="185" width="296" height="92" rx="6" fill="#f7fbf9" stroke="#087442" stroke-width="1.2"/>
+<rect x="352" y="185" width="296" height="18" rx="6" fill="url(#green)" stroke="#087442" stroke-width="1.2"/>
+<path d="M353 202h294" stroke="#005034" stroke-width="1"/>
+<text x="500.0" y="198.5" font-size="14" text-anchor="middle" class="white">Load Balancer (NGINX)</text>
+<rect x="352" y="300" width="296" height="95" rx="6" fill="#f7fbf9" stroke="#087442" stroke-width="1.2"/>
+<rect x="352" y="300" width="296" height="18" rx="6" fill="url(#green)" stroke="#087442" stroke-width="1.2"/>
+<path d="M353 317h294" stroke="#005034" stroke-width="1"/>
+<text x="500.0" y="313.5" font-size="14" text-anchor="middle" class="white">Web Servers (Nginx)</text>
+<rect x="352" y="519" width="296" height="101" rx="6" fill="#f7fbf9" stroke="#087442" stroke-width="1.2"/>
+<rect x="352" y="519" width="296" height="20" rx="6" fill="url(#green)" stroke="#087442" stroke-width="1.2"/>
+<path d="M353 538h294" stroke="#005034" stroke-width="1"/>
+<text x="500.0" y="533.5" font-size="14" text-anchor="middle" class="white">PostgreSQL (Primary / Standby)</text>
+<rect x="731" y="118" width="236" height="169" rx="6" fill="#f7fbf9" stroke="#087442" stroke-width="1.2"/>
+<rect x="731" y="118" width="236" height="25" rx="6" fill="url(#green)" stroke="#087442" stroke-width="1.2"/>
+<path d="M732 142h234" stroke="#005034" stroke-width="1"/>
+<text x="849.0" y="135.0" font-size="14" text-anchor="middle" class="white">Observability (Monitoring &amp; Logs)</text>
+<rect x="38" y="471" width="232" height="145" rx="6" fill="#f7fbf9" stroke="#087442" stroke-width="1.2"/>
+<rect x="38" y="471" width="232" height="21" rx="6" fill="url(#green)" stroke="#087442" stroke-width="1.2"/>
+<path d="M39 491h230" stroke="#005034" stroke-width="1"/>
+<text x="154.0" y="486.0" font-size="14" text-anchor="middle" class="white">Backup Server</text>
+<rect x="761" y="471" width="226" height="144" rx="6" fill="#f7fbf9" stroke="#087442" stroke-width="1.2"/>
+<rect x="761" y="471" width="226" height="21" rx="6" fill="url(#green)" stroke="#087442" stroke-width="1.2"/>
+<path d="M762 491h224" stroke="#005034" stroke-width="1"/>
+<text x="874.0" y="486.0" font-size="14" text-anchor="middle" class="white">Disaster Recovery</text>
+<rect x="352" y="409" width="296" height="92" rx="6" fill="#f7fbf9" stroke="#087442" stroke-width="1.2"/>
+<rect x="352" y="409" width="296" height="18" rx="6" fill="url(#green)" stroke="#087442" stroke-width="1.2"/>
+<path d="M353 426h294" stroke="#005034" stroke-width="1"/>
+<text x="500.0" y="422.5" font-size="14" text-anchor="middle" class="white">Application Servers (Commerce API)</text>
+<path d="M500 127V139" fill="none" stroke="#00693d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M500 173V184" fill="none" stroke="#00693d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M500 277V287H425V299" fill="none" stroke="#00693d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M500 287H575V299" fill="none" stroke="#00693d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M425 395V402H575V408" fill="none" stroke="#00693d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M575 395V402" fill="none" stroke="#00693d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M425 402V408" fill="none" stroke="#00693d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M425 501V509H400V518" fill="none" stroke="#00693d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M575 501V509H425" fill="none" stroke="#00693d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M270 188H304V235H351" fill="none" stroke="#087c37" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<path d="M165 276V221H293V344H351" fill="none" stroke="#087c37" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+<path d="M293 344V542H351" fill="none" stroke="#087c37" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+<path d="M165 234H228V344H275V455H351" fill="none" stroke="#087c37" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<path d="M352 590H270" fill="none" stroke="#087c37" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+<path d="M649 235H693V186H731" fill="none" stroke="#087c37" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<path d="M649 344H706V226H731" fill="none" stroke="#087c37" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<path d="M649 567H760" fill="none" stroke="#087c37" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<circle cx="499" cy="156" r="16" fill="url(#green)"/>
+<g transform="translate(486 143) scale(.72)"><circle cx="18" cy="18" r="15" fill="none" stroke="#fff" stroke-width="2"/><ellipse cx="18" cy="18" rx="7" ry="15" fill="none" stroke="#fff" stroke-width="2"/><path d="M4 18h28M7 10h22M7 26h22" stroke="#fff" stroke-width="1.5"/></g>
+<text x="555" y="169" font-size="10" text-anchor="middle" class="bold">Lab network</text>
+<use href="#laptop" transform="translate(418 92) scale(0.9)" color="#061c38"/>
+<use href="#monitor" transform="translate(494 91) scale(0.85)" color="#061c38"/>
+<use href="#phone" transform="translate(562 92) scale(0.95)" color="#061c38"/>
+<use href="#server" transform="translate(74 147) scale(1.56)" color="#061c38"/>
+<circle cx="143" cy="204" r="17" fill="#e90011" stroke="#fff" stroke-width="2"/>
+<text x="143" y="211" font-size="21" text-anchor="middle" class="white">Λ</text>
+<text x="107" y="250" font-size="12" text-anchor="middle" class="bold">ADMIN01</text>
+<text x="107" y="263" font-size="12" text-anchor="middle" class="bold">Ansible Automation</text>
+<use href="#server" transform="translate(449 205) scale(0.98)" color="#061c38"/>
+<path d="M492 229l12-6 12 6v14l-12 6-12-6Z" fill="url(#green)" stroke="white" stroke-width="1.5"/>
+<text x="504" y="241" font-size="15" text-anchor="middle" class="white">N</text>
+<text x="535" y="249" font-size="12" text-anchor="middle" class="bold">LB01</text>
+<text x="535" y="263" font-size="12" text-anchor="middle" class="bold">NGINX</text>
+<use href="#server" transform="translate(394 319) scale(1.02)" color="#061c38"/>
+<use href="#gear" transform="translate(435 340) scale(1.02)" color="#061c38"/>
+<text x="448" y="382" font-size="11" text-anchor="middle" class="bold">WEB01</text>
+<use href="#server" transform="translate(539 319) scale(1.02)" color="#061c38"/>
+<use href="#gear" transform="translate(580 340) scale(1.02)" color="#061c38"/>
+<text x="593" y="382" font-size="11" text-anchor="middle" class="bold">WEB02</text>
+<use href="#server" transform="translate(394 429) scale(1.02)" color="#061c38"/>
+<use href="#terminal" transform="translate(435 450) scale(0.9)" color="#061c38"/>
+<text x="448" y="490" font-size="11" text-anchor="middle" class="bold">APP01</text>
+<use href="#server" transform="translate(539 429) scale(1.02)" color="#061c38"/>
+<use href="#terminal" transform="translate(580 450) scale(0.9)" color="#061c38"/>
+<text x="593" y="490" font-size="11" text-anchor="middle" class="bold">APP02</text>
+<use href="#server" transform="translate(374 546) scale(1.02)" color="#061c38"/>
+<use href="#pg" transform="translate(420 548) scale(0.94)" color="#061c38"/>
+<text x="436" y="601" font-size="11.5" text-anchor="middle" class="bold">DB01</text>
+<text x="436" y="612" font-size="11.5" text-anchor="middle" class="bold">Primary</text>
+<use href="#server" transform="translate(542 546) scale(1.02)" color="#061c38"/>
+<use href="#pg" transform="translate(588 548) scale(0.94)" color="#061c38"/>
+<text x="604" y="601" font-size="11.5" text-anchor="middle" class="bold">DB02</text>
+<text x="604" y="612" font-size="11.5" text-anchor="middle" class="bold">Standby</text>
+<path d="M547 572H456" fill="none" stroke="#087c37" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+<text x="503" y="561" font-size="8.7" text-anchor="middle" class="bold">Standby connects</text>
+<path d="M456 588H547" fill="none" stroke="#087c37" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+<text x="503" y="605" font-size="8.7" text-anchor="middle" class="bold">WAL streams</text>
+<use href="#server" transform="translate(755 155) scale(1.66)" color="#061c38"/>
+<text x="788" y="265" font-size="13" text-anchor="middle" class="bold">OBS01</text>
+<use href="#flame" transform="translate(852 149) scale(0.77)" color="#061c38"/>
+<text x="896" y="167" font-size="10" text-anchor="start" class="bold">Prometheus</text>
+<use href="#graf" transform="translate(852 182) scale(0.77)" color="#061c38"/>
+<text x="896" y="200" font-size="10" text-anchor="start" class="bold">Grafana</text>
+<use href="#loki" transform="translate(852 216) scale(0.77)" color="#061c38"/>
+<text x="896" y="234" font-size="10" text-anchor="start" class="bold">Loki</text>
+<use href="#alloy" transform="translate(852 249) scale(0.77)" color="#061c38"/>
+<text x="896" y="267" font-size="10" text-anchor="start" class="bold">Grafana Alloy</text>
+<use href="#server" transform="translate(53 504) scale(1.48)" color="#061c38"/>
+<text x="83" y="597" font-size="11.5" text-anchor="middle" class="bold">BACKUP01</text>
+<use href="#server" transform="translate(773 504) scale(1.48)" color="#061c38"/>
+<text x="803" y="600" font-size="11.5" text-anchor="middle" class="bold">DR01</text>
+<use href="#cloud" transform="translate(817 545) scale(0.51)" color="#0287ed"/>
+<use href="#database" transform="translate(134 499) scale(0.68)" color="#0086ed"/>
+<text x="166" y="515" font-size="8.4" text-anchor="start" class="bold">Database Backups</text>
+<use href="#file" transform="translate(134 527) scale(0.68)" color="#0086ed"/>
+<text x="166" y="543" font-size="8.4" text-anchor="start" class="bold">Configuration Backups</text>
+<use href="#folder" transform="translate(134 555) scale(0.68)" color="#0086ed"/>
+<text x="166" y="571" font-size="8.4" text-anchor="start" class="bold">Application Backups</text>
+<use href="#cloud" transform="translate(134 583) scale(0.45)" color="#0086ed"/>
+<text x="166" y="599" font-size="8.4" text-anchor="start" class="bold">Recovery Artifacts</text>
+<use href="#database" transform="translate(863 499) scale(0.68)" color="#0086ed"/>
+<text x="895" y="515" font-size="8.4" text-anchor="start" class="bold">Standby Restore</text>
+<use href="#file" transform="translate(863 527) scale(0.68)" color="#0086ed"/>
+<text x="895" y="543" font-size="8.4" text-anchor="start" class="bold">Configuration Restore</text>
+<use href="#folder" transform="translate(863 555) scale(0.68)" color="#0086ed"/>
+<text x="895" y="571" font-size="8.4" text-anchor="start" class="bold">Application Restore</text>
+<use href="#cloud" transform="translate(863 583) scale(0.45)" color="#0086ed"/>
+<text x="895" y="599" font-size="8.4" text-anchor="start" class="bold">Full Recovery Target</text>
+<text x="705" y="580" font-size="9.2" text-anchor="middle" class="bold">Off-site Replication</text>
+<text x="705" y="591" font-size="9.2" text-anchor="middle" class="bold">/ Backups</text>
 </svg>
