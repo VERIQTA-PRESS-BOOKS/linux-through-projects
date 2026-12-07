@@ -1,6 +1,6 @@
 # Start your project
 
-Setting up your computer or cloud lab? Open [Project Zero](../projects/00-linux-lab-setup/README.md) for AWS, macOS, Linux, and WSL instructions.
+Setting up your computer or cloud lab? Open [Project 00](../projects/00-linux-lab-setup/README.md) for AWS, macOS, Linux, and WSL instructions.
 
 1. Open the [project index](project-index.md), select the project you’re building, and open the corresponding chapter in *Linux Through Projects*.
 2. Prepare the hosts, accounts, private networks, and recovery points described in the chapter. Check which host and terminal each step uses.
