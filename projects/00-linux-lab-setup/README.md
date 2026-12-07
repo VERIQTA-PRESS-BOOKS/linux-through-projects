@@ -45,6 +45,8 @@ For direct SSH, open **Network settings → Edit** on the launch screen. Select 
 
 ### 4. Connect, verify and map the book's addresses
 
+For detailed client instructions, see [Connect to AWS from your terminal or SSH client](#connect-to-aws-from-your-terminal-or-ssh-client).
+
 Use the **Connect** tab to confirm the login name and connection method for your image. If using SSH with a downloaded key, on macOS or Linux set its mode to 600, then connect with the instance's verified address and the image user:
 
 ```bash
@@ -72,6 +74,77 @@ After you're connected, check repository access with **sudo apt update** on Ubun
 ### 5. Close the AWS lab
 
 Run the book's cleanup first and save sanitized evidence. Then use your project tags and Region to find the disposable resources you created. Verify backups or evidence before terminating instances. Inspect EBS for retained volumes and snapshots, and check for reserved public IPs, NAT gateways or endpoints that you created for the lab. Delete or release only those lab resources when you no longer need them. Stopping an instance can leave storage and other charges in place. Recheck the inventory and billing dashboard after cleanup. [Terminate EC2 instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/terminating-instances.html)
+
+## Connect to AWS from your terminal or SSH client
+
+Your laptop runs the SSH client. The Linux commands you type after signing in run on the EC2 instance. This means you can use the same laptop for a single Ubuntu guest or for a larger lab with separate cloud machines. Choose local VMs when they meet the chapter's requirements. Choose cloud hosts when you need more CPU, memory, disk, or independent machines than your computer can provide.
+
+| Your computer | Options |
+| --- | --- |
+| macOS | [Terminal with OpenSSH](#macos-terminal-with-openssh), [Termius](#macos-termius), or [EC2 Instance Connect](#browser-ec2-instance-connect) |
+| Windows | [PuTTY](#windows-putty), [MobaXterm](#windows-mobaxterm), [OpenSSH in Ubuntu on WSL](#windows-ubuntu-on-wsl-with-openssh), Windows Terminal with OpenSSH as described above, or [EC2 Instance Connect](#browser-ec2-instance-connect) |
+
+For direct SSH, collect the **public IPv4 address or DNS name**, the **image username**, and the **private key for the EC2 key pair selected at launch**. The usual image usernames are **ubuntu** for Ubuntu and **ec2-user** for RHEL. Check the EC2 Connect tab for the image you selected. Use TCP port 22 unless your project says otherwise. The security group must permit SSH from your current public address. Check the server fingerprint against a trusted source before accepting it in any client.
+
+### macOS Terminal with OpenSSH
+
+1. Open **Applications → Utilities → Terminal**. Run **ssh -V** to confirm OpenSSH is available.
+2. Put the PEM key in a folder you control. In Terminal, replace the sample path, username and host with your own. Keep the quotes if the path contains spaces.
+
+   ~~~bash
+   chmod 600 "$HOME/.ssh/ltp-aws.pem"
+   ssh -i "$HOME/.ssh/ltp-aws.pem" ubuntu@PUBLIC_IPV4
+   ~~~
+
+3. Verify the fingerprint when prompted. After login, run the guest checks below. Type **exit** to return to your Mac. [AWS OpenSSH connection guide](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-linux-inst-ssh.html)
+
+### macOS Termius
+
+1. Install Termius from its official site. In **Keychain**, import the private key for your lab. Use a local storage option if available, or choose Terminal if you prefer to keep the key out of an app's synchronization service.
+2. Create a host entry. Set a recognizable label, the EC2 public address, port **22**, and the image username. Select the imported key as the SSH credential.
+3. Connect, compare the host fingerprint with your trusted copy, then run the guest checks below. If authentication fails, check that the host entry uses the intended key and username. [Termius](https://termius.com/)
+
+### Windows PuTTY
+
+1. Install the PuTTY suite from the download link in AWS's guide. If you already have a **.ppk** for this instance, use it. If you have a **.pem**, open **PuTTYgen → Load**, select **All Files** if needed, open the PEM, and use **Save private key** to write a PPK. Changing the file extension does not convert the key.
+2. Open PuTTY. In **Session**, set the public address, port **22**, and connection type **SSH**. In **Connection → Data**, set the image username, or enter it when prompted.
+3. Under **Connection → SSH → Auth → Credentials**, browse for the **.ppk**. Select **Open**, confirm the server fingerprint, and run the guest checks. [AWS PuTTY and PuTTYgen instructions](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-linux-inst-from-windows.html)
+
+### Windows MobaXterm
+
+1. Open MobaXterm and select **Session → SSH**. In **Remote host**, enter the public address. Enable **Specify username**, enter the image user, and use port **22**.
+2. Open **Advanced SSH settings**, enable **Use private key**, and select the lab PEM or PPK file. If the key is rejected, verify that the selected file is the private key paired with the instance.
+3. Start the session. Verify the server fingerprint and run the guest checks. Keep connection sharing and forwarding features off unless a chapter specifically needs them. [MobaXterm documentation](https://mobaxterm.mobatek.net/documentation.html)
+
+### Windows Ubuntu on WSL with OpenSSH
+
+1. Open Ubuntu from the Start menu. Run **ssh -V**. If needed, install the **openssh-client** package in Ubuntu.
+2. Copy the PEM from Windows into your Linux home directory with private permissions. Replace the sample Windows user, image user and address below. Keeping the working copy in the WSL home directory lets Linux enforce its file permissions.
+
+   ~~~bash
+   mkdir -p -m 700 "$HOME/.ssh"
+   install -m 600 "/mnt/c/Users/WINDOWS_USER/Downloads/ltp-aws.pem" "$HOME/.ssh/ltp-aws.pem"
+   ssh -i "$HOME/.ssh/ltp-aws.pem" ubuntu@PUBLIC_IPV4
+   ~~~
+
+3. Confirm the EC2 fingerprint and run the guest checks. After **exit**, you are back in your local WSL shell. [Microsoft WSL documentation](https://learn.microsoft.com/windows/wsl/)
+
+### Browser EC2 Instance Connect
+
+1. In the EC2 console, choose the Region, select the running guest, and open **Connect → EC2 Instance Connect**. Check that the image supports Instance Connect, the required guest software is installed, and your AWS identity has permission to connect.
+2. For the console's public-IP method, the instance needs a public address and inbound SSH from the regional EC2 Instance Connect service. The direct-SSH **My IP** rule alone does not allow this browser path. Use AWS's documented regional managed prefix list where available. A private instance instead needs the configured private connection path, such as an EC2 Instance Connect Endpoint, with its own prerequisites. Avoid opening SSH to everyone.
+3. Confirm the image username and choose **Connect**. A browser shell opens when the prerequisites are met. Use the guest checks below. [Instance Connect prerequisites](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-connect-prerequisites.html) · [Console connection steps](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-connect-methods.html)
+
+### Confirm that you reached the right guest
+
+~~~bash
+hostname
+whoami
+cat /etc/os-release
+ip -brief address
+~~~
+
+Compare the hostname, account, OS and private address with the role you wrote down before launch. For a larger lab, use distinct session labels such as ADMIN01 or WEB01 and repeat the check in each terminal before applying the chapter's commands. A successful connection to one instance does not verify the required paths between the other guests.
 
 ## macOS · Ubuntu Server in UTM
 
