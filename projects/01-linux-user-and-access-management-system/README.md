@@ -9,7 +9,7 @@ You’ll create departmental users and groups, control access to shared director
 1. Follow Sections 3.3–3.5 to understand the accounts and prepare the server.
 2. Follow Sections 3.6–3.12 to build the groups, users, permissions, administrative rules, and SSH access. The scripts below use the names and paths set up in those sections.
 3. Use the three companion files at the steps indicated below. Run them in chapter order.
-4. Complete the chapter’s failure exercises, final checks, and cleanup. Record sanitized results for your portfolio.
+4. Complete the chapter’s failure exercises and repeat the access checks after restoring the baseline. Before Section 3.20 cleanup, save your portfolio notes outside the VM. Keep the audit output under the lab’s private evidence directory. See [how to organize your own project repository](../../docs/portfolio.md) for the files you can share.
 
 ## Find your script
 
@@ -26,6 +26,7 @@ You’ll create departmental users and groups, control access to shared director
    ~~~bash
    cd ~/linux-user-access-management
    pwd
+ls -d docs scripts tests screenshots evidence
    ~~~
 
 2. At the chapter step, open its script link in the table. Select **Raw** and copy the file from the first line, **#!/usr/bin/env bash**, through the last line. If you are copying from a command panel in the book, leave the surrounding **cat** command and closing **BASH** marker out of the editor.
