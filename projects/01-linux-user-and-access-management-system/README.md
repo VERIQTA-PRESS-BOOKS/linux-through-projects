@@ -11,6 +11,8 @@ You’ll create departmental users and groups, control access to shared director
 3. Use the three companion files at the steps indicated below. Run them in chapter order.
 4. Complete the chapter’s failure exercises and repeat the access checks after restoring the baseline. Before Section 3.20 cleanup, save your portfolio notes outside the VM. Keep the audit output under the lab’s private evidence directory. See [how to organize your own project repository](../../README.md#organize-your-own-project-repository) for the files you can share.
 
+Before you run the scripts, keep three ideas separate. Group membership describes the user’s role. File permissions decide what that role can read or change. The audit reports those settings, while the access test checks what individual users can actually do. Compare both results with the access matrix in Chapter 3.
+
 ## 2. Find your script
 
 | Chapter step | Open this file on GitHub and use **Raw** to copy the script | What to look for |
@@ -26,7 +28,7 @@ You’ll create departmental users and groups, control access to shared director
    ~~~bash
    cd ~/linux-user-access-management
    pwd
-ls -d docs scripts tests screenshots evidence
+   ls -d docs scripts tests screenshots evidence
    ~~~
 
 2. At the chapter step, open its script link in the table. Select **Raw** and copy the file from the first line, **#!/usr/bin/env bash**, through the last line. If you are copying from a command panel in the book, leave the surrounding **cat** command and closing **BASH** marker out of the editor.
@@ -56,5 +58,7 @@ ls -d docs scripts tests screenshots evidence
    ~~~
 
 6. Run as the named lab administrator. The scripts prompt for **sudo** internally when required. Follow the chapter for expected results, what to investigate if a check fails, and when to move to the next step.
+
+After Section 3.15, compare the results with the access matrix. An expected denial should produce a PASS because the boundary worked. If a test stops with FAIL, note the account, operation, and path it reports. Use the chapter to check the relevant group or permission, then rerun the test before starting the failure exercises.
 
 If the editor reports **No such file or directory**, check **pwd** and repeat the workspace setup from Section 3.5. If direct execution reports **Permission denied**, check the saved file's permissions or use the book's **bash** invocation. Keep credentials, private keys, and unredacted lab reports out of your public repository.
