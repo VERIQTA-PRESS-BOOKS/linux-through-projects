@@ -98,6 +98,22 @@ Your laptop runs the SSH client. The Linux commands you type after signing in ru
 
 For direct SSH, collect the **public IPv4 address or DNS name**, the **image username**, and the **private key for the EC2 key pair selected at launch**. The usual image usernames are **ubuntu** for Ubuntu and **ec2-user** for RHEL. Check the EC2 Connect tab for the image you selected. Use TCP port 22 unless your project says otherwise. The security group must permit SSH from your current public address. Check the server fingerprint against a trusted source before accepting it in any client.
 
+### What ubuntu@PUBLIC_IPV4 means
+
+Read this as “sign in as the user **ubuntu** on this EC2 machine.”
+
+1. **ubuntu** is the login name on the remote Ubuntu guest. For a RHEL guest, the standard image usually uses **ec2-user**. Confirm the username under **EC2 → Instances → select your instance → Connect**.
+2. **@** separates the login name from the machine address. Leave it in the command, with no spaces on either side.
+3. **PUBLIC_IPV4** is a placeholder. In **EC2 → Instances**, select your running guest and copy its **Public IPv4 address** from the details panel. Paste that address in place of **PUBLIC_IPV4**. Use the EC2 address here. Your laptop’s public address goes in the security group source rule.
+
+For example, if your Ubuntu guest’s public address were **203.0.113.25**, you would type:
+
+~~~bash
+ssh -i "$HOME/.ssh/ltp-aws.pem" ubuntu@203.0.113.25
+~~~
+
+**203.0.113.25 is an example only.** Use the address shown for your instance, and replace the key path if your PEM file is stored elsewhere. In a graphical SSH app, put **ubuntu** in the **Username** field and the address alone in **Host** or **Remote host**.
+
 ### macOS Terminal with OpenSSH
 
 1. Open **Applications → Utilities → Terminal**. Run **ssh -V** to confirm OpenSSH is available.
