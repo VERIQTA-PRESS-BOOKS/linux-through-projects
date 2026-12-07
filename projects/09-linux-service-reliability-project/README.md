@@ -4,6 +4,8 @@
 
 Use these files with Chapter 11. Prepare the isolated Ubuntu Server lab and follow Chapter 11 to create the service accounts and directories before copying files. Keep the API bound to loopback and use the chapter’s Nginx routing. Run failure exercises only in the lab.
 
+You’ll run an API, worker and heartbeat as managed services. Chapter 11 shows how their accounts, environment files and unit definitions fit together, then has you check how the services respond to failure and restart.
+
 ## 2. Use the companion files
 
 | Book step | Download | Destination on the lab host |
@@ -20,8 +22,10 @@ Use these files with Chapter 11. Prepare the isolated Ubuntu Server lab and foll
 | PHASE 26: Build Service Health Script | [service-health.sh](scripts/service-health.sh) | `~/linux-service-reliability/scripts/service-health.sh` |
 | PHASE 32: Create Automated Service Validation | [test-services.sh](tests/test-services.sh) | `~/linux-service-reliability/tests/test-services.sh` |
 
+Follow the chapter in order and use the table to find the exact destination at each step. For files under your home directory, open the destination in `nano` or `vi`, paste the complete listing and save. Use the book’s administrative edit and ownership steps for `/opt` and `/etc`. Run `bash -n` on the Bash scripts before applying the chapter’s permissions. The environment and unit files are read by systemd, and the Python application starts through the service. Follow the chapter’s service verification and reload steps after installing the units.
+
+When you use `nano`, press Ctrl+O, Enter and then Ctrl+X to save and exit. In `vi`, press `i` to enter insert mode before pasting. To save and exit, press Esc, type `:wq` and press Enter.
+
 ## 3. Verify your result
 
-Use the chapter’s setup and verification instructions before running a file. Copy, configure and execute only the listings for your current step.
-
-Keep the API bound to loopback and apply the environment-file permissions from the chapter. Repeat the service checks after reboot.
+Check the API through the chapter’s request path, then inspect worker and heartbeat evidence separately before running the combined checks. Repeat the indicated checks after reboot. Use the failure and recovery steps in Chapter 11 before its cleanup.
