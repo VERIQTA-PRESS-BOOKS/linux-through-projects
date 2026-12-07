@@ -4,6 +4,8 @@
 
 Use these files with Chapter 13. Prepare the Ubuntu Server 24.04 LTS guest before configuring Nginx, PHP-FPM and MariaDB. Relative destinations are under `~/production-lemp-platform`. Follow the chapter’s file ownership and permission steps.
 
+You’ll serve a PHP portal through Nginx and use MariaDB for its data. First confirm the portal works over HTTP. Then follow the chapter to add trusted HTTPS, check application health and back up the database.
+
 ## 2. Use the companion files
 
 | Book step | Download | Lab destination |
@@ -20,8 +22,15 @@ Use these files with Chapter 13. Prepare the Ubuntu Server 24.04 LTS guest befor
 | Phase 21: Build an Operational Health Checker | [health-check.sh](scripts/health-check.sh) | `scripts/health-check.sh` |
 | Phase 22: Back Up MariaDB | [backup-db.sh](scripts/backup-db.sh) | `scripts/backup-db.sh` |
 
+### Prepare the files for your current step
+
+1. Find your current book step in the table. For example, in Phase 6, open `nano ~/production-lemp-platform/application/src/database.php` or use `vi` with the same path. Paste the full listing and save. Use the chapter’s administrative editing and permissions for files under `/etc`.
+2. Generate the database credentials and lab certificates by following the book. Replace the example credential when creating `portal.env`. Keep the populated file and certificate private key out of Git.
+3. Use the HTTP server block first. At Phase 16, use the HTTPS download at the same workspace destination. Follow the chapter’s installation steps and run its Nginx configuration check before reloading.
+4. At Phases 20–22, save each Bash script at its listed destination, check it with `bash -n` followed by its path, and apply the chapter’s execute permission. Follow the book to choose the account and run command for each script.
+
+In `nano`, save with Ctrl+O, press Enter, then exit with Ctrl+X. In `vi`, press `i` before pasting, then Esc followed by `:wq` and Enter to save and exit.
+
 ## 3. Verify your result
 
-Start with the HTTP configuration. Replace it with the HTTPS version when the chapter directs you to enable HTTPS. Generate the lab certificates and database credentials using the book. The environment example contains a value to replace. Keep the populated file and private keys out of Git.
-
-Use the chapter’s SQL and certificate steps. Verify trusted HTTPS, application and database health, then follow the cleanup sequence.
+Use the chapter’s checks to confirm trusted HTTPS, the portal page and the database-backed health endpoint. Run the backup and recovery checks in order before the chapter’s cleanup.
