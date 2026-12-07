@@ -1,4 +1,4 @@
-# Project Zero · Set up your Linux lab
+# Project 00 · Set up your Linux lab
 
 Use this setup guide with Chapters 1 and 2 of *Linux Through Projects*. Choose one route to start. Open the chapter for the project you plan to build and check its host count, operating system, network and storage requirements before creating machines. When your lab passes the readiness checks below, continue with the book's project walkthrough.
 
