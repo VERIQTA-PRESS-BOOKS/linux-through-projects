@@ -22,18 +22,46 @@ Use this companion with Chapter 3 of *Linux Through Projects*. The book walks yo
 
 ### Section 3.6, Step 1 · Check for name conflicts
 
-Run this check before creating any groups or users. The two `for` loops are in the book. You can paste both together into the Bash terminal on your lab VM. If you prefer to save and run them as a script, follow these steps.
+1. Open the terminal for your Ubuntu lab VM. Check that you’re signed in as the lab administrator you verified in Section 3.5.
+2. Open the [name-check block](COMMANDS.md#36-step-1--check-for-name-conflicts) and copy both loops together. Paste them at the Bash prompt and press Enter if the last line is still waiting.
+3. Enter your lab administrator password if sudo prompts you. If the check prints a conflict or an error, follow Step 1 in the book before creating any users or groups.
 
-1. From the named lab administrator’s terminal, run `cd ~/linux-user-access-management`.
-2. Open `nano scripts/check-lab-names.sh` or `vi scripts/check-lab-names.sh`. Add `#!/usr/bin/env bash` on the first line. On the next line, paste the complete command block from Section 3.6, Step 1, starting with `for group` and ending at the second `done`.
-3. In nano, press Ctrl+O, Enter and Ctrl+X. In vi, press `i` before entering text, then Esc, type `:wq` and press Enter to save and exit.
-4. Run `bash -n scripts/check-lab-names.sh`. When the syntax check finishes without errors, run `bash scripts/check-lab-names.sh`. Bash can read the file without execute permission. To launch it directly instead, run `chmod u+x scripts/check-lab-names.sh` and then `./scripts/check-lab-names.sh`.
-5. A sudo password prompt can appear because the check looks for existing home paths. Continue to Step 2 only if the check finishes without conflict messages or errors. If a conflict appears, follow Step 1’s recovery guidance before creating any accounts or groups.
+If you want to save the check as a script, use the editor steps below with `scripts/check-lab-names.sh`. Put `#!/usr/bin/env bash` on the first line, then paste both loops below it. Use the syntax check and run steps with that filename.
+
+### Section 3.10, Step 2 · Keep the same terminal open
+
+Run both ACL blocks in the same Bash session. The first block sets `acl_dir` to the location of the temporary directory. The next block uses that value to check access and clean up. If you close that terminal, identify the temporary directory again before running the cleanup commands.
+
+### Sections 3.11–3.12 · Know which terminal to use
+
+- **Sudo policy, Section 3.11:** Use the guest console. When the book’s `visudo` command opens an editor, paste the single policy line from the table. Use the save-and-exit keys below for the editor you see. Fix any error `visudo` reports before testing Carol’s access.
+- **Alice’s key file, Section 3.12:** Stay on the guest console and confirm the active user is Alice before opening her `authorized_keys` file. Paste the public key as one line, preserving existing entries. Use the vi keys below if you opened it with `vim`.
+- **SSH login, Section 3.12:** Switch to your workstation terminal for the SSH command. In that same terminal, set `key="$HOME/.ssh/veriqta-alice"` in Bash or zsh, or `$key = "$env:USERPROFILE/.ssh/veriqta-alice"` in PowerShell. Adjust the path if your key is stored elsewhere. Replace `GUEST_IP` with the address from your lab. Use the book’s forwarding instructions if your lab uses a forwarded port.
 
 ## Copy a script into your lab
 
-1. Select the script link for your step. On the file page, click **Raw**, then copy the whole script, starting with `#!/usr/bin/env bash`.
-2. Switch to your Ubuntu lab terminal and go to `~/linux-user-access-management`. Open the filename shown in Chapter 3 with `nano` or `vi`, then paste the script. Use the save-and-exit keys above.
-3. Run `bash -n` followed by the filename you saved. If Bash reports an error, check that you copied the whole script. Then use the run command in Chapter 3.
+1. Select the script link for your step. On the file page, click **Raw**, then copy from `#!/usr/bin/env bash` through the last line.
+2. Switch to the Ubuntu lab terminal and run `cd ~/linux-user-access-management`. Use the exact path in the table for the script you’re saving. The example below uses the provisioning script from Section 3.13.
+
+### If you use nano
+
+1. Run `nano scripts/provision-lab-user.sh`, substituting the path from the table if you’re on a later step.
+2. Paste the script. If the file already contains a copy, keep just one complete copy.
+3. Press **Ctrl+O**, then **Enter** to save. Press **Ctrl+X** to return to the shell.
+
+### If you use vi
+
+1. Run `vi scripts/provision-lab-user.sh`, substituting the path from the table if you’re on a later step.
+2. Press **i** to enter insert mode, then paste the script. If the file already contains a copy, keep just one complete copy.
+3. Press **Esc**, type **:wq**, and press **Enter** to save and return to the shell.
+
+### Check and run the saved file
+
+1. Run `bash -n scripts/provision-lab-user.sh` with your script’s path. If Bash reports an error, check the copied lines before continuing.
+2. At the matching step in the book, run `bash scripts/provision-lab-user.sh` with your script’s path. This method needs no execute permission.
+3. If you prefer to run it directly instead, use `chmod u+x scripts/provision-lab-user.sh`, then `./scripts/provision-lab-user.sh`. Use your actual script path for both commands.
+
+If an editor says the directory doesn’t exist, run `pwd` and check the workspace setup in Section 3.5. If you copied from the book into an editor, remove the opening `cat` line and closing `BASH` marker. Those lines belong to the book’s direct-paste method.
+
 
 See [how to organize your own project repository](../../README.md#organize-your-own-project-repository) when you’re ready to document your work.
