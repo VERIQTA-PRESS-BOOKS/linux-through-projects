@@ -13,6 +13,16 @@ You’ll create departmental users and groups, control access to shared director
 
 Before you run the scripts, keep three ideas separate. Group membership describes the user’s role. File permissions decide what that role can read or change. The audit reports those settings, while the access test checks what individual users can actually do. Compare both results with the access matrix in Chapter 3.
 
+### Section 3.6, Step 1 · Check for name conflicts
+
+Run this check before creating any groups or users. The two `for` loops are in the book. You can paste both together into the Bash terminal on your lab VM. If you prefer to save and run them as a script, follow these steps.
+
+1. From the named lab administrator’s terminal, run `cd ~/linux-user-access-management`.
+2. Open `nano scripts/check-lab-names.sh` or `vi scripts/check-lab-names.sh`. Add `#!/usr/bin/env bash` on the first line. On the next line, paste the complete command block from Section 3.6, Step 1, starting with `for group` and ending at the second `done`.
+3. In nano, press Ctrl+O, Enter and Ctrl+X. In vi, press `i` before entering text, then Esc, type `:wq` and press Enter to save and exit.
+4. Run `bash -n scripts/check-lab-names.sh`. When the syntax check finishes without errors, run `bash scripts/check-lab-names.sh`. Bash can read the file without execute permission. To launch it directly instead, run `chmod u+x scripts/check-lab-names.sh` and then `./scripts/check-lab-names.sh`.
+5. A sudo password prompt can appear because the check looks for existing home paths. Continue to Step 2 only if the check finishes without conflict messages or errors. If a conflict appears, follow Step 1’s recovery guidance before creating any accounts or groups.
+
 ## 2. Find your script
 
 | Chapter step | Open this file on GitHub and use **Raw** to copy the script | What to look for |
