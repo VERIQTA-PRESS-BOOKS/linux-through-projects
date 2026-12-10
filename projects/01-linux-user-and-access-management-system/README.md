@@ -2,10 +2,23 @@
 
 Use this companion with Chapter 3 of *Linux Through Projects*. The book walks you through setting up departmental accounts, assigning access, and verifying the result. Open the [copyable listings](COMMANDS.md) when you reach the matching step.
 
-- [Section 3.6, Step 1](COMMANDS.md#36-step-1--check-for-name-conflicts) · Copy the name-check block.
-- [Section 3.11](COMMANDS.md#311--sudo-policy-line) · Copy the sudo policy line.
-- [Section 3.12](COMMANDS.md#312--workstation-ssh-command) · Copy the workstation SSH command.
-- [Sections 3.13–3.15](COMMANDS.md#313315--script-downloads) · Download the provisioning, audit, and access test scripts.
+## Follow Chapter 3 alongside this page
+
+1. **Prepare your lab (§3.3–3.5).** Use the book to confirm the Ubuntu guest, sign in as your lab administrator, and create your project workspace.
+2. **Build the access model (§3.6–3.12).** Follow the book to create users and groups, set up team directories, and configure sudo and SSH. Use the copyable listings below at the matching steps.
+3. **Check how access works (§3.13–3.15).** Use the scripts below when the book reaches provisioning, auditing, and access testing. The audit reports how the system is configured. The access test checks what each user can actually do. An expected denial counts as a pass.
+4. **Recover and finish (§3.16–3.20).** Follow the book’s failure exercises, final checks, and cleanup. Save your portfolio notes before cleaning up.
+
+## Find the file for your current step
+
+| Book step | What to open | Where to use it |
+| --- | --- | --- |
+| §3.6, Step 1 | [Name-check block](COMMANDS.md#36-step-1--check-for-name-conflicts) | Paste into Bash on the lab VM or save it using the steps below. |
+| §3.11 | [Sudo policy line](COMMANDS.md#311--sudo-policy-line) | Paste into the policy file opened by the book’s `visudo` step. |
+| §3.12 | [SSH command](COMMANDS.md#312--workstation-ssh-command) | Run from your workstation with your lab key path and guest address. |
+| §3.13 | [Provisioning script](scripts/provision-lab-user.sh) | Save as `scripts/provision-lab-user.sh` in your lab workspace. |
+| §3.14 | [Audit script](scripts/access-audit.sh) | Save as `scripts/access-audit.sh` in your lab workspace. |
+| §3.15 | [Access test script](tests/test-access.sh) | Save as `tests/test-access.sh` in your lab workspace. Create the test files in the book before running it. |
 
 ### Section 3.6, Step 1 · Check for name conflicts
 
