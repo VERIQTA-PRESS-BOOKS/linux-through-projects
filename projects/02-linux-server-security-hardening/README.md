@@ -20,10 +20,35 @@ Think of the three checks as answering different questions. The baseline records
 
 ## 2. Use the companion files
 
+### SSH configuration snippets
+
+Use the book’s Section 4.9 to confirm a fresh key-based login and back up the current configuration before opening its project drop-in. Keep the VM console and the working administrator session open. Copy this block at the book’s **Protect the login path** step.
+
+~~~text
+PermitRootLogin no
+PubkeyAuthentication yes
+X11Forwarding no
+~~~
+
+Add these two lines only if you chose the book’s key-only exercise.
+
+~~~text
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+~~~
+
+At Section 4.11, add the following line to the same drop-in. Follow the book’s syntax and effective-policy checks before reloading. Verify access from a new workstation session.
+
+~~~text
+MaxAuthTries 3
+~~~
+
+### Script downloads
+
 | When you reach this step in Chapter 4 | File to open on GitHub | Save it in the lab as |
 | --- | --- | --- |
 | 4.14 · Automating Security Baseline Checks | [Security audit script](scripts/security-audit.sh) | scripts/security-audit.sh |
-| Build the Automated Security Test | [Security test script](tests/security-tests.sh) | tests/security-tests.sh |
+| 4.19 · Build the Automated Security Test | [Security test script](tests/security-tests.sh) | tests/security-tests.sh |
 
 ### Copy the script into the correct file
 
@@ -49,13 +74,13 @@ chmod u+x tests/security-tests.sh
 sudo env LC_ALL=C bash tests/security-tests.sh
 ~~~
 
-If you chose the **key-only** policy in Section 4.9, use this command **instead of** the default test command after checking syntax and setting permissions. This option also checks that password and keyboard-interactive SSH authentication are disabled.
+For the **key-only** policy in Section 4.9, add `--key-only` to the run command after checking syntax and setting permissions. This option also checks that password and keyboard-interactive SSH authentication are disabled.
 
 ~~~bash
 sudo env LC_ALL=C bash tests/security-tests.sh --key-only
 ~~~
 
-Both scripts use Bash. A successful **bash -n** shows that Bash could parse the file. The script’s output and the chapter’s checks tell you how the configured system behaves.
+Run the test after configuring the controls in the chapter. Keep your script results with your private lab evidence. Both scripts use Bash. A successful **bash -n** shows that Bash could parse the file. The script’s output and the chapter’s checks tell you how the configured system behaves.
 
 ## 3. Verify your result
 
