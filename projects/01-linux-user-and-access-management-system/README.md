@@ -2,6 +2,8 @@
 
 Follow Chapter 3 of *Linux Through Projects*. Start on the isolated Ubuntu Server administration VM prepared in Section 3.5. Sign in as the named lab administrator. Keep the console and recovery point available.
 
+**Keep Chapter 3 open and use the [command and file finder](COMMANDS.md) beside it.** It follows the chapter from setup to cleanup. Open the matching section whenever you need to copy a command or find a file.
+
 ## 1. What you’ll build and prepare
 
 You’ll create departmental users and groups, control access to shared directories, delegate limited administrative tasks, and configure SSH. At the end, use Chapter 3’s access matrix to check both a permitted action and an action Linux should deny.
