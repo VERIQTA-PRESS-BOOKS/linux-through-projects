@@ -9,6 +9,31 @@ Use this companion with Chapter 3 of *Linux Through Projects*. The book walks yo
 3. **Check how access works (§3.13–3.15).** Use the scripts below when the book reaches provisioning, auditing, and access testing. The audit reports how the system is configured. The access test checks what each user can actually do. An expected denial counts as a pass.
 4. **Recover and finish (§3.16–3.20).** Follow the book’s failure exercises, final checks, and cleanup. Save your portfolio notes before cleaning up.
 
+## Copy a script into your lab
+
+1. Select the script link for your step. On the file page, click **Raw**, then copy from `#!/usr/bin/env bash` through the last line.
+2. Switch to the Ubuntu lab terminal and run `cd ~/linux-user-access-management`. Use the exact path in the table below for the script you’re saving. The example below uses the provisioning script from Section 3.13.
+
+### If you use nano
+
+1. Run `nano scripts/provision-lab-user.sh`, substituting the path from the table if you’re on a later step.
+2. Paste the script. If the file already contains a copy, keep just one complete copy.
+3. Press **Ctrl+O**, then **Enter** to save. Press **Ctrl+X** to return to the shell.
+
+### If you use vi
+
+1. Run `vi scripts/provision-lab-user.sh`, substituting the path from the table if you’re on a later step.
+2. Press **i** to enter insert mode, then paste the script. If the file already contains a copy, keep just one complete copy.
+3. Press **Esc**, type **:wq**, and press **Enter** to save and return to the shell.
+
+### Check and run the saved file
+
+1. Run `bash -n scripts/provision-lab-user.sh` with your script’s path. If Bash reports an error, check the copied lines before continuing.
+2. At the matching step in the book, run `bash scripts/provision-lab-user.sh` with your script’s path. This method needs no execute permission.
+3. If you prefer to run it directly instead, use `chmod u+x scripts/provision-lab-user.sh`, then `./scripts/provision-lab-user.sh`. Use your actual script path for both commands.
+
+If an editor says the directory doesn’t exist, run `pwd` and check the workspace setup in Section 3.5. If you copied from the book into an editor, remove the opening `cat` line and closing `BASH` marker. Those lines belong to the book’s direct-paste method.
+
 ## Find the file for your current step
 
 | Book step | What to open | Where to use it |
@@ -37,31 +62,5 @@ Run both ACL blocks in the same Bash session. The first block sets `acl_dir` to 
 - **Sudo policy, Section 3.11:** Use the guest console. When the book’s `visudo` command opens an editor, paste the single policy line from the table. Use the save-and-exit keys below for the editor you see. Fix any error `visudo` reports before testing Carol’s access.
 - **Alice’s key file, Section 3.12:** Stay on the guest console and confirm the active user is Alice before opening her `authorized_keys` file. Paste the public key as one line, preserving existing entries. Use the vi keys below if you opened it with `vim`.
 - **SSH login, Section 3.12:** Switch to your workstation terminal for the SSH command. In that same terminal, set `key="$HOME/.ssh/veriqta-alice"` in Bash or zsh, or `$key = "$env:USERPROFILE/.ssh/veriqta-alice"` in PowerShell. Adjust the path if your key is stored elsewhere. Replace `GUEST_IP` with the address from your lab. Use the book’s forwarding instructions if your lab uses a forwarded port.
-
-## Copy a script into your lab
-
-1. Select the script link for your step. On the file page, click **Raw**, then copy from `#!/usr/bin/env bash` through the last line.
-2. Switch to the Ubuntu lab terminal and run `cd ~/linux-user-access-management`. Use the exact path in the table for the script you’re saving. The example below uses the provisioning script from Section 3.13.
-
-### If you use nano
-
-1. Run `nano scripts/provision-lab-user.sh`, substituting the path from the table if you’re on a later step.
-2. Paste the script. If the file already contains a copy, keep just one complete copy.
-3. Press **Ctrl+O**, then **Enter** to save. Press **Ctrl+X** to return to the shell.
-
-### If you use vi
-
-1. Run `vi scripts/provision-lab-user.sh`, substituting the path from the table if you’re on a later step.
-2. Press **i** to enter insert mode, then paste the script. If the file already contains a copy, keep just one complete copy.
-3. Press **Esc**, type **:wq**, and press **Enter** to save and return to the shell.
-
-### Check and run the saved file
-
-1. Run `bash -n scripts/provision-lab-user.sh` with your script’s path. If Bash reports an error, check the copied lines before continuing.
-2. At the matching step in the book, run `bash scripts/provision-lab-user.sh` with your script’s path. This method needs no execute permission.
-3. If you prefer to run it directly instead, use `chmod u+x scripts/provision-lab-user.sh`, then `./scripts/provision-lab-user.sh`. Use your actual script path for both commands.
-
-If an editor says the directory doesn’t exist, run `pwd` and check the workspace setup in Section 3.5. If you copied from the book into an editor, remove the opening `cat` line and closing `BASH` marker. Those lines belong to the book’s direct-paste method.
-
 
 See [how to organize your own project repository](../../README.md#organize-your-own-project-repository) when you’re ready to document your work.
