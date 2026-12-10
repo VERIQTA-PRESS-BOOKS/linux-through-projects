@@ -17,8 +17,10 @@ Run this check before creating any groups or users. The two `for` loops are in t
 4. Run `bash -n scripts/check-lab-names.sh`. When the syntax check finishes without errors, run `bash scripts/check-lab-names.sh`. Bash can read the file without execute permission. To launch it directly instead, run `chmod u+x scripts/check-lab-names.sh` and then `./scripts/check-lab-names.sh`.
 5. A sudo password prompt can appear because the check looks for existing home paths. Continue to Step 2 only if the check finishes without conflict messages or errors. If a conflict appears, follow Step 1’s recovery guidance before creating any accounts or groups.
 
-## Save a downloaded script
+## Copy a script into your lab
 
-Open the script on GitHub and select **Raw** to copy its full contents. Open the destination named in the chapter in `nano` or `vi`, starting from the project workspace on the lab guest. Follow the editor steps above to save and exit. Use `bash -n` with the file path to check syntax, then use the book’s run command at the matching step.
+1. Select the script link for your step. On the file page, click **Raw**, then copy the whole script, starting with `#!/usr/bin/env bash`.
+2. Switch to your Ubuntu lab terminal and go to `~/linux-user-access-management`. Open the filename shown in Chapter 3 with `nano` or `vi`, then paste the script. Use the save-and-exit keys above.
+3. Run `bash -n` followed by the filename you saved. If Bash reports an error, check that you copied the whole script. Then use the run command in Chapter 3.
 
 See [how to organize your own project repository](../../README.md#organize-your-own-project-repository) when you’re ready to document your work.
