@@ -1,24 +1,43 @@
 # Project 02 · Linux Server Security Hardening
 
-Follow **Chapter 4** of *Linux Through Projects*. You’ll harden an isolated Ubuntu server and check that an authorized administrator can still reach it. Use the book for the actual SSH and firewall settings, failure exercises, and rollback commands.
+Keep Chapter 4 of *Linux Through Projects* open as you work. Use this page to copy the longer files and check which terminal to use at the matching steps.
 
-Think of the three checks as answering different questions. The baseline records what was there before you changed anything. The audit and tests check the settings on the server. A new SSH session from the lab client checks whether an administrator can actually get through after the changes.
+## Follow Chapter 4 alongside this page
 
-## 1. Prepare your lab
+1. **Prepare the guest (§4.5).** Open the VM console, take the recovery point in the book, and record the starting state before making changes. The book creates your workspace at `~/linux-server-security-hardening`.
+2. **Apply and verify the controls (§4.6–4.15).** Follow the book’s order. Use the SSH snippets and audit script when you reach their sections.
+3. **Finish the exercises and cleanup (§4.16–4.20).** Read each expected result before running the exercise. Use the automated test when you reach it in Section 4.19, then choose the cleanup route in the book.
 
-1. Open the VM console so you have a way back in if a network setting interrupts SSH. Take the recovery point described in Chapter 4.
-2. Sign in as the named lab administrator and capture the baseline in Section 4.5 before changing settings. Follow the chapter in order. When you change SSH or the firewall, keep your current session open and test a fresh connection from the designated client before closing it.
-3. At each script step, check you’re on the Ubuntu server and in the workspace from Section 4.5:
+## Copy a script into your lab
 
-   ~~~bash
-   hostname
-   whoami
-   cd ~/linux-server-security-hardening
-   pwd
-   ls -d scripts tests evidence
-   ~~~
+1. Select the script link for your current step in the table below. On the file page, click **Raw** and copy from `#!/usr/bin/env bash` through the last line.
+2. Switch to the Ubuntu guest terminal as your named lab administrator. Run `cd ~/linux-server-security-hardening`. If the editor says a directory is missing, check the workspace setup in Section 4.5.
 
-## 2. Use the companion files
+### If you use nano
+
+1. Run `nano scripts/security-audit.sh` for the audit, or `nano tests/security-tests.sh` for the automated test.
+2. Paste one complete copy of the script.
+3. Press **Ctrl+O**, then **Enter** to save. Press **Ctrl+X** to exit.
+
+### If you use vi
+
+1. Run `vi scripts/security-audit.sh` for the audit, or `vi tests/security-tests.sh` for the automated test.
+2. Press **i**, then paste one complete copy of the script.
+3. Press **Esc**, type **:wq**, and press **Enter** to save and exit.
+
+### Check and run the saved file
+
+1. Run `bash -n scripts/security-audit.sh` or `bash -n tests/security-tests.sh`, using the filename you saved. A quiet syntax check means Bash parsed the file. Fix any reported error before continuing.
+2. Follow the permission step in the book. Use the run command in the table at the matching chapter step.
+3. For the automated test, add `--key-only` only if you chose the key-only policy in Section 4.9. Check the results against the policy you actually applied. Keep raw audit output private.
+
+## Find the file for your current step
+
+| Book step | What to open | Where to use it |
+| --- | --- | --- |
+| §4.9 and §4.11 | [SSH configuration snippets](#ssh-configuration-snippets) | Paste into the project drop-in when the chapter opens it with `sudoedit`. |
+| §4.14 · Automating Security Baseline Checks | [Security audit script](scripts/security-audit.sh) | Save as `scripts/security-audit.sh`, then run `sudo bash scripts/security-audit.sh`. |
+| §4.19 · Build the Automated Security Test | [Security test script](tests/security-tests.sh) | Save as `tests/security-tests.sh`, then run `sudo env LC_ALL=C bash tests/security-tests.sh`. |
 
 ### SSH configuration snippets
 
@@ -43,47 +62,9 @@ At Section 4.11, add the following line to the same drop-in. Follow the book’s
 MaxAuthTries 3
 ~~~
 
-### Script downloads
+## Check your terminal before changing or testing access
 
-| When you reach this step in Chapter 4 | File to open on GitHub | Save it in the lab as |
-| --- | --- | --- |
-| 4.14 · Automating Security Baseline Checks | [Security audit script](scripts/security-audit.sh) | scripts/security-audit.sh |
-| 4.19 · Build the Automated Security Test | [Security test script](tests/security-tests.sh) | tests/security-tests.sh |
-
-### Copy the script into the correct file
-
-1. Open the script from the table on GitHub, select **Raw**, and copy the full file, starting with **#!/usr/bin/env bash**.
-2. On the lab VM, open the matching destination. For the audit script, run **nano scripts/security-audit.sh** or **vi scripts/security-audit.sh**. For the test script, use **tests/security-tests.sh** in place of the audit path.
-3. In **nano**, paste the script, press **Ctrl+O**, then **Enter** to save, and **Ctrl+X** to exit. In **vi**, press **i**, paste the script, press **Esc**, type **:wq**, and press **Enter**. If the file already has content, review it and replace it with one complete copy.
-
-### Run the audit at Section 4.14
-
-~~~bash
-bash -n scripts/security-audit.sh
-chmod u+x scripts/security-audit.sh
-sudo bash scripts/security-audit.sh
-~~~
-
-Check the report against the baseline you recorded. Follow Chapter 4 to save the report privately and interpret the results. Audit output can contain account or network details, so review it before sharing.
-
-### Run the automated security test at its chapter step
-
-~~~bash
-bash -n tests/security-tests.sh
-chmod u+x tests/security-tests.sh
-sudo env LC_ALL=C bash tests/security-tests.sh
-~~~
-
-For the **key-only** policy in Section 4.9, add `--key-only` to the run command after checking syntax and setting permissions. This option also checks that password and keyboard-interactive SSH authentication are disabled.
-
-~~~bash
-sudo env LC_ALL=C bash tests/security-tests.sh --key-only
-~~~
-
-Run the test after configuring the controls in the chapter. Keep your script results with your private lab evidence. Both scripts use Bash. A successful **bash -n** shows that Bash could parse the file. The script’s output and the chapter’s checks tell you how the configured system behaves.
-
-## 3. Verify your result
-
-1. Compare the audit with the baseline. Confirm that the effective SSH settings and firewall state match the policy you chose. If a test reports a failure, investigate the setting or check before changing the system.
-2. From the designated client, make a **new authorized SSH connection** and verify the expected permitted and blocked traffic in Chapter 4. This distinguishes a working server configuration from a working connection across the network.
-3. Follow the chapter’s failure and recovery steps, then run the checks again. Save sanitized results before choosing the cleanup route in Section 4.20.
+- **SSH and firewall (§4.9–4.11):** Edit and validate from the guest console. Use a separate workstation session to test a fresh key-based login. Keep your original session and console available until that check succeeds. For the firewall rule, use the SSH port listening inside the guest. A forwarded port on your workstation can differ.
+- **SSH syntax exercise (§4.16, Lab 1):** Keep the commands in the same guest shell so `ssh_test` still refers to your temporary file. The syntax error is expected in that exercise. Follow the book to remove the copy.
+- **HTTP filtering (§4.16, Lab 2):** Enter firewall commands on the guest. Run the HTTP request from the separate lab client. Replace `CLIENT_IP` with the client address as seen by the guest and `SERVER_IP` with the guest address reachable from that client. The printed delete command matches the rule by its client address and port, so use the same address you entered when adding it.
+- **Cleanup (§4.20):** Decide whether you’re restoring the pre-project snapshot or keeping the hardened guest before running removal commands. Save your portfolio notes outside the guest first.
