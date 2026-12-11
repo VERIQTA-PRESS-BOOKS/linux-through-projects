@@ -40,3 +40,8 @@ Keep Chapter 5 of *Linux Through Projects* open. Use this page to copy the four 
 - **Manual run to scheduled run:** Use the book’s root-controlled copy under `/opt/project03-backup` for cron. Enter each job on **one line** in the crontab, even if it wraps across several lines in the PDF. In Phase 15, look for a new archive timestamp after the test schedule was saved, and check the cron log from that run. Then remove the every-minute entry and confirm the intended daily entry remains.
 - **Archive to restore:** Replace `BACKUP_NAME` with the name of the improved archive you verified. If the name you copied already ends in `.tar.gz`, use that extension once. Check that the recovery directory is empty or absent. Inspect the restored content there before copying anything back to the live lab path.
 - **Verification to cleanup:** Run the verifier at the book’s automated test step and investigate any failed check. Save the evidence you want to keep outside the lab, then use the book’s cleanup inventory. Remove only the Project 03 cron entries and verify that unrelated jobs remain.
+
+## Use evidence from the right backup run
+
+- **Checksum and recovery:** Match the archive’s full filename to its checksum file before testing the restore. If the checksum fails or references a different archive, stop and select an intact pair. An archive can exist even when it cannot be verified or restored.
+- **Phase 15:** Compare the archive timestamps before and after the cron test. If there is no new archive, check the root crontab and cron log using the chapter’s checks before trying a manual backup. A manual run cannot establish that the schedule fired.
