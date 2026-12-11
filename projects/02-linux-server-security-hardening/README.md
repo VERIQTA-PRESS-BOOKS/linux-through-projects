@@ -68,3 +68,8 @@ MaxAuthTries 3
 - **SSH syntax exercise (§4.16, Lab 1):** Keep the commands in the same guest shell so `ssh_test` still refers to your temporary file. The syntax error is expected in that exercise. Follow the book to remove the copy.
 - **HTTP filtering (§4.16, Lab 2):** Enter firewall commands on the guest. Run the HTTP request from the separate lab client. Replace `CLIENT_IP` with the client address as seen by the guest and `SERVER_IP` with the guest address reachable from that client. The printed delete command matches the rule by its client address and port, so use the same address you entered when adding it.
 - **Cleanup (§4.20):** Decide whether you’re restoring the pre-project snapshot or keeping the hardened guest before running removal commands. Save your portfolio notes outside the guest first.
+
+## Check the starting state for the failure labs
+
+- **§4.16, HTTP filtering:** If the temporary rule is in place but the client still cannot connect, first check that the service is listening on the guest, then check that the client reaches that guest address. An active listener alone cannot establish that traffic reaches the firewall. If your lab has no separate client, record the listener and rule checks and leave the client reachability result open.
+- **§4.16, SSH directory permissions:** Before creating `securitytest`, the account and group lookups should return no entry and the home path should be absent. If any already exists, stop and inspect your baseline before changing its permissions. Only include that account in cleanup if you created it during this exercise.
