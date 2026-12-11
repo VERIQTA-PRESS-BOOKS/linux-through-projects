@@ -43,3 +43,7 @@ Keep Chapter 6 of *Linux Through Projects* open. Use this page to copy the two s
 
 - **Before reboot:** Confirm each intended mount point shows its own filesystem. A disk-usage command on an unmounted directory can report the filesystem that contains the directory, such as root. Compare the mount source and target with the chapter’s before-reboot evidence.
 - **Automated validation:** If a mount check passes but file creation fails, confirm that you ran the validator as the intended lab user. Use a fresh login after a group change, then check the user’s active groups and the mounted directory’s permissions before rerunning.
+
+### §10 · Map each example disk to your own lab
+
+Before partitioning, write down the device for application data, the archive, and the LVM exercise. Use the virtual disk inventory and the guest’s listed size and identity to make the mapping. For an NVMe disk, the first partition has a name such as `/dev/nvme1n1p1`. If you cannot distinguish two same-size disks, identify them in the hypervisor before continuing. Recheck the mapping after any reboot and before cleanup. Leave the disk backing `/` and any device with an unexplained signature alone.
