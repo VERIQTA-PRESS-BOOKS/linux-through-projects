@@ -45,3 +45,21 @@ Keep Chapter 5 of *Linux Through Projects* open. Use this page to copy the four 
 
 - **Checksum and recovery:** Match the archive’s full filename to its checksum file before testing the restore. If the checksum fails or references a different archive, stop and select an intact pair. An archive can exist even when it cannot be verified or restored.
 - **Phase 15:** Compare the archive timestamps before and after the cron test. If there is no new archive, check the root crontab and cron log using the chapter’s checks before trying a manual backup. A manual run cannot establish that the schedule fired.
+
+## Phases 14–15 · Copy the cron line without the PDF’s line wraps
+
+In the guest, finish the book’s root-controlled staging step before opening root’s crontab. Each entry below is one line. Use the daily entry at Phase 14 and add the every-minute entry only for the Phase 15 test.
+
+**Daily backup**
+
+~~~cron
+0 2 * * * PROJECT_DIR=/opt/project03-backup /opt/project03-backup/scripts/backup.sh >> /opt/project03-backup/logs/cron.log 2>&1
+~~~
+
+**Temporary test**
+
+~~~cron
+* * * * * PROJECT_DIR=/opt/project03-backup /opt/project03-backup/scripts/backup.sh >> /opt/project03-backup/logs/cron.log 2>&1
+~~~
+
+If you later edit a working copy under your home directory, cron still uses the staged copy. For a failed scheduled run, inspect the cron output in `/opt/project03-backup/logs/cron.log` and the staged script’s log in `/opt/project03-backup/logs/backup.log`. Remove the temporary entry after the test and preserve unrelated jobs.
