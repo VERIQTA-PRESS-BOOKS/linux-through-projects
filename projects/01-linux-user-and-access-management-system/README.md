@@ -64,3 +64,9 @@ Run both ACL blocks in the same Bash session. The first block sets `acl_dir` to 
 - **SSH login, Section 3.12:** Switch to your workstation terminal for the SSH command. In that same terminal, set `key="$HOME/.ssh/veriqta-alice"` in Bash or zsh, or `$key = "$env:USERPROFILE/.ssh/veriqta-alice"` in PowerShell. Adjust the path if your key is stored elsewhere. Replace `GUEST_IP` with the address from your lab. Use the book’s forwarding instructions if your lab uses a forwarded port.
 
 See [how to organize your own project repository](../../README.md#organize-your-own-project-repository) when you’re ready to document your work.
+
+## Interpret the access checks
+
+- **§3.10:** Run the test and the line that prints `$?` consecutively. The number belongs to the immediately preceding command. A result of `1` is expected at the denial checkpoint. If sudo itself reports an error, resolve that first and repeat the test.
+- **§3.15:** If the denied read says “No such file or directory,” check the file from the administrator session and repeat Alice’s allowed read before trying Erin’s read again. You need both results to distinguish an access restriction from a missing test file.
+- **§3.16:** Before introducing the next failure, rerun the original read after restoring the setting. If the read still fails, return to the book’s diagnosis section and check the current group and directory mode before continuing.
