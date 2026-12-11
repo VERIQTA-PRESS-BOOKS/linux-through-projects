@@ -38,3 +38,8 @@ Keep Chapter 6 of *Linux Through Projects* open. Use this page to copy the two s
 - **Mounts and permissions:** Confirm all four expected filesystems are mounted at their intended paths. A directory can exist even when its filesystem is missing. If you just changed your group membership, use a fresh login and confirm the group is active before running the validator. It needs to test file creation as your ordinary account.
 - **Reboot and recovery:** Compare the mount sources and targets before and after reboot as shown in the book. Repeat the appropriate checks after recovering the archive mount.
 - **Cleanup:** Copy your portfolio evidence off the lab disks first. Use the book’s inventory to identify the four project mount entries and disposable devices before removing anything.
+
+## Diagnose a mount or permission check
+
+- **Before reboot:** Confirm each intended mount point shows its own filesystem. A disk-usage command on an unmounted directory can report the filesystem that contains the directory, such as root. Compare the mount source and target with the chapter’s before-reboot evidence.
+- **Automated validation:** If a mount check passes but file creation fails, confirm that you ran the validator as the intended lab user. Use a fresh login after a group change, then check the user’s active groups and the mounted directory’s permissions before rerunning.
