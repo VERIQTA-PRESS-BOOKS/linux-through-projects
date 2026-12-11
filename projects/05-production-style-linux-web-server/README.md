@@ -1,46 +1,40 @@
 # Project 05 · Production-Style Linux Web Server
 
-## 1. Prepare your lab
+Keep Chapter 7 of *Linux Through Projects* open. Use this page to copy each script at its book step. Keep two terminals available so you can tell what works on the Nginx server and what the separate lab client can reach.
 
-Use these files with Chapter 7. Prepare the Ubuntu 24.04 Nginx server and independent lab client. Configure the site, permissions, and firewall using the chapter before running these checks.
+## Copy a script into your lab
 
-Nginx can be running and still serve the wrong page. Check the service, the HTTP response, and the expected content. Test from the separate lab client to verify that the firewall allows the intended path.
+1. Select the script for your chapter step in the table below. On the file page, select **Raw** and copy from `#!/usr/bin/env bash` through the last line.
+2. In your Ubuntu web server terminal, run `cd ~/production-web-server`. Use the file path from the table. The examples below use the health script.
 
-## 2. Use the companion files
+### If you use nano
 
-| Book step | Download | Lab destination |
-| --- | --- | --- |
-| PHASE 13: Build the Web Health Script | [web-health.sh](scripts/web-health.sh) | `~/production-web-server/scripts/web-health.sh` |
-| Automated Final Validation | [web-validation.sh](tests/web-validation.sh) | `~/production-web-server/tests/web-validation.sh` |
+1. Run `nano scripts/web-health.sh`.
+2. Paste one complete copy of the script.
+3. Press **Ctrl+O**, then **Enter** to save. Press **Ctrl+X** to exit.
 
-### Copy and prepare the file
+### If you use vi
 
-1. On the guest named in the chapter, open a terminal and run **hostname** and **whoami**. Enter the workspace you created in the chapter:
+1. Run `vi scripts/web-health.sh`.
+2. Press **i**, then paste one complete copy of the script.
+3. Press **Esc**, type **:wq**, and press **Enter** to save and exit.
 
-   ~~~bash
-   cd ~/production-web-server
-   pwd
-   ~~~
+### Check and run the saved file
 
-2. Open the download from the table and select **Raw**. Copy the script starting with **#!/usr/bin/env bash**. Open the destination in your terminal with **nano scripts/web-health.sh** or **vi scripts/web-health.sh**. Use the matching destination from the table for the other files.
-3. In **nano**, paste, press **Ctrl+O**, **Enter**, then **Ctrl+X**. In **vi**, press **i**, paste, then press **Esc**, type **:wq**, and press **Enter**. If replacing an earlier version, replace its contents with one complete copy.
-4. Back at the shell, check syntax and make the file executable. Repeat with the correct path for each script.
+1. Run `bash -n scripts/web-health.sh` or `bash -n tests/web-validation.sh`, depending on which file you saved. If Bash reports an error, check what you copied.
+2. Run `chmod u+x` followed by that same file path.
+3. Use the command in the table at the matching step. The final validator runs as your named administrator and may prompt for sudo.
 
-   ~~~bash
-   bash -n scripts/web-health.sh
-   chmod u+x scripts/web-health.sh
-   ~~~
+## Find the file for your current step
 
-   If Bash prints a syntax error, fix the saved file before continuing. Use the commands below to run the script at the right point in the chapter.
+| Book step | Download | Save as | Run from the workspace |
+| --- | --- | --- | --- |
+| Phase 13 · Build the Web Health Script | [Web health script](scripts/web-health.sh) | `scripts/web-health.sh` | `sudo ./scripts/web-health.sh` |
+| Automated Final Validation | [Web validator](tests/web-validation.sh) | `tests/web-validation.sh` | `./tests/web-validation.sh` |
 
-### Run the web checks from the correct host
+## Check these handoffs as you work
 
-1. At Phase 13, run **sudo ./scripts/web-health.sh** on the web server after the syntax and permissions checks. Confirm that Nginx is serving the expected project page.
-2. At the automated final validation step, save **tests/web-validation.sh**, check its syntax, and make it executable. Run **./tests/web-validation.sh** on the server as the lab administrator. Some checks may prompt for sudo.
-3. Use the book’s separate client commands to verify HTTP and the expected page from the other machine. Repeat after the firewall exercise and after reboot. Keep SSH available as directed in the chapter.
-
-## 3. Verify your result
-
-Copy the listing at the step shown and use the chapter’s account, permissions and run command. Record the observed results before proceeding.
-
-Verify HTTP from the separate client. After the firewall exercise, confirm that SSH and HTTP behave as expected, then restore the original firewall and site state during cleanup.
+- **Phase 9 · Check which site answered.** HTTP 200 confirms that a page was served. Look for the VERIQTA page text too. If the packaged default page persists after a successful reload, inspect the enabled site links. Use the book’s check for the default link before removing it, and keep the recorded target for cleanup.
+- **Phases 11–12 · Use each terminal for its own check.** On the Nginx server, `127.0.0.1` checks the local listener. On the independent client, replace the book’s example IP with the address of your server reachable from that client. If the local check works but the client cannot connect, check the address and network path, then compare the guest listener and UFW rules. Keep your console and existing SSH session open until a second SSH login succeeds.
+- **Reboot and final validation · Check status and content.** After reboot, reconnect and check that the service came up on its own before starting it manually. Check the page content as well as the status. The script’s checks run on the server. Repeat the book’s HTTP check from the separate client to verify the network path.
+- **Cleanup · Consult your starting state.** Check the default-site link and firewall rules you recorded before the exercise. Reverse the project changes described in the book and preserve any configuration that was already there.
