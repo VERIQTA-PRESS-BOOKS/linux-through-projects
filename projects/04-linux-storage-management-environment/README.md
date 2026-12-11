@@ -1,46 +1,40 @@
 # Project 04 · Linux Storage Management Environment
 
-## 1. Prepare your lab
+Keep Chapter 6 of *Linux Through Projects* open. Use this page to copy the two scripts and check the device, mount, and account details that matter when you run them. Work in the disposable Ubuntu 24.04 storage guest from the book.
 
-Use these files with Chapter 6. Use the disposable Ubuntu 24.04 storage guest. Verify device identities and complete the four mounts in the chapter before using these checks. Take the recovery point the chapter specifies.
+## Copy a script into your lab
 
-The health report shows the devices and mounted filesystems Linux sees. The validation script checks that each intended mount is active and that the ordinary lab account has the expected access.
+1. Select the download for your current book step in the table below. On the file page, select **Raw** and copy from `#!/usr/bin/env bash` through the last line.
+2. In your Ubuntu guest terminal, run `cd ~/linux-storage-management`. Use the path from the table. The examples below use the health script.
 
-## 2. Use the companion files
+### If you use nano
 
-| Book step | Download | Lab destination |
-| --- | --- | --- |
-| PHASE 21: Build a Storage Health Script | [storage-health.sh](scripts/storage-health.sh) | `~/linux-storage-management/scripts/storage-health.sh` |
-| Automated Validation Script | [storage-validation.sh](tests/storage-validation.sh) | `~/linux-storage-management/tests/storage-validation.sh` |
+1. Run `nano scripts/storage-health.sh`.
+2. Paste one complete copy of the script.
+3. Press **Ctrl+O**, then **Enter** to save. Press **Ctrl+X** to return to the shell.
 
-### Copy and prepare the file
+### If you use vi
 
-1. On the guest named in the chapter, open a terminal and run **hostname** and **whoami**. Enter the workspace you created in the chapter:
+1. Run `vi scripts/storage-health.sh`.
+2. Press **i**, then paste one complete copy of the script.
+3. Press **Esc**, type **:wq**, and press **Enter** to save and return to the shell.
 
-   ~~~bash
-   cd ~/linux-storage-management
-   pwd
-   ~~~
+### Check and run the saved file
 
-2. Open the download from the table and select **Raw**. Copy the script starting with **#!/usr/bin/env bash**. Open the destination in your terminal with **nano scripts/storage-health.sh** or **vi scripts/storage-health.sh**. Use the matching destination from the table for the other files.
-3. In **nano**, paste, press **Ctrl+O**, **Enter**, then **Ctrl+X**. In **vi**, press **i**, paste, then press **Esc**, type **:wq**, and press **Enter**. If replacing an earlier version, replace its contents with one complete copy.
-4. Back at the shell, check syntax and make the file executable. Repeat with the correct path for each script.
+1. Run `bash -n scripts/storage-health.sh` with the path of the script you saved. If Bash reports an error, check the copied file before proceeding.
+2. Run `chmod u+x scripts/storage-health.sh`, substituting the validator’s path if that is the file you saved.
+3. Run the script at its matching step using the account and command in the table.
 
-   ~~~bash
-   bash -n scripts/storage-health.sh
-   chmod u+x scripts/storage-health.sh
-   ~~~
+## Find the file for your current step
 
-   If Bash prints a syntax error, fix the saved file before continuing. Use the commands below to run the script at the right point in the chapter.
+| Book step | Download | Save as | Run from the workspace |
+| --- | --- | --- | --- |
+| Phase 21 · Build a Storage Health Script | [Storage health report](scripts/storage-health.sh) | `scripts/storage-health.sh` | `sudo ./scripts/storage-health.sh` |
+| Automated Validation Script | [Storage validator](tests/storage-validation.sh) | `tests/storage-validation.sh` | Run `sudo -v`, then `./tests/storage-validation.sh` as your ordinary lab user. |
 
-### Run the health report and validator on the storage guest
+## Check these handoffs as you work
 
-1. At Phase 21, run **sudo ./scripts/storage-health.sh** after the syntax and permissions checks. Use the report to check device names, disk space, and inode availability. Compare with your notes from setup.
-2. At the automated validation step, save **tests/storage-validation.sh**, check its syntax, and make it executable. Confirm your lab group membership is active, then run **sudo -v** followed by **./tests/storage-validation.sh** as your ordinary lab user. The script uses sudo where needed and checks file creation as your user.
-3. If a check reports a missing mount, confirm both the device and its mount point using the book before creating test files. An existing directory does not establish that a filesystem is mounted there.
-
-## 3. Verify your result
-
-Copy the listing at the step shown and use the chapter’s account, permissions and run command. Record the observed results before proceeding.
-
-Confirm that all four lab mounts are present. Repeat the validation after reboot and after restoring the archive mount in the recovery exercise.
+- **Disk names and UUIDs:** Use the book’s inventory to match each disposable disk to your VM before partitioning or formatting. Device names can differ from the examples. In `/etc/fstab`, replace the UUID placeholder with the actual filesystem UUID from your lab. Follow the book’s verification and mount checks before rebooting.
+- **Mounts and permissions:** Confirm all four expected filesystems are mounted at their intended paths. A directory can exist even when its filesystem is missing. If you just changed your group membership, use a fresh login and confirm the group is active before running the validator. It needs to test file creation as your ordinary account.
+- **Reboot and recovery:** Compare the mount sources and targets before and after reboot as shown in the book. Repeat the appropriate checks after recovering the archive mount.
+- **Cleanup:** Copy your portfolio evidence off the lab disks first. Use the book’s inventory to identify the four project mount entries and disposable devices before removing anything.
