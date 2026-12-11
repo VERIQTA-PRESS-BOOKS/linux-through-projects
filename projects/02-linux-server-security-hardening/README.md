@@ -73,3 +73,11 @@ MaxAuthTries 3
 
 - **§4.16, HTTP filtering:** If the temporary rule is in place but the client still cannot connect, first check that the service is listening on the guest, then check that the client reaches that guest address. An active listener alone cannot establish that traffic reaches the firewall. If your lab has no separate client, record the listener and rule checks and leave the client reachability result open.
 - **§4.16, SSH directory permissions:** Before creating `securitytest`, the account and group lookups should return no entry and the home path should be absent. If any already exists, stop and inspect your baseline before changing its permissions. Only include that account in cleanup if you created it during this exercise.
+
+### §4.9 · When the SSH setting you saved differs from the effective policy
+
+Check both results before reloading. A quiet syntax check means OpenSSH can read the configuration. The effective-policy check tells you which values it will use. If a value differs from the book, check the existing include files and any connection-specific rules from the guest console. Keep the working login available and resolve the mismatch before reloading.
+
+### §4.13 · When the authentication log file is absent
+
+Use the journal command in the chapter on the guest. To confirm logging with a known event, send the chapter’s tagged test message and query the same tag on that guest. The tagged event verifies log collection. Use the SSH-specific query to check actual SSH events.
