@@ -38,3 +38,17 @@ Keep Chapter 7 of *Linux Through Projects* open. Use this page to copy each scri
 - **Phases 11–12 · Use each terminal for its own check.** On the Nginx server, `127.0.0.1` checks the local listener. On the independent client, replace the book’s example IP with the address of your server reachable from that client. If the local check works but the client cannot connect, check the address and network path, then compare the guest listener and UFW rules. Keep your console and existing SSH session open until a second SSH login succeeds.
 - **Reboot and final validation · Check status and content.** After reboot, reconnect and check that the service came up on its own before starting it manually. Check the page content as well as the status. The script’s checks run on the server. Repeat the book’s HTTP check from the separate client to verify the network path.
 - **Cleanup · Consult your starting state.** Check the default-site link and firewall rules you recorded before the exercise. Reverse the project changes described in the book and preserve any configuration that was already there.
+
+## Work through the firewall and cleanup checkpoints
+
+### Phase 12 · Check SSH on both sides of enabling UFW
+
+Before enabling UFW, confirm on the guest that the rules allow the SSH port the guest actually listens on. Keep the console and the current login available. After enabling UFW, open a **new** SSH connection from the client. An existing session staying open does not establish that a new connection can get through.
+
+### Failure Lab 6 · Compare the same request three times
+
+Use the same client and server address for the HTTP test before removing the rule, after removing it, and after restoring it. Expect the VERIQTA page on the first and third checks. During the block, the request should fail to connect from the client while the server’s loopback request can still work. If the first client check already fails, resolve it before removing the rule. If the client still gets the page during the block, check for another rule that allows its traffic before drawing a conclusion.
+
+### Section 25, Step 6 · Restore the packaged default link if your baseline calls for it
+
+Run the book’s conditional check from `~/production-web-server`, where the relative `evidence/` path points to your saved baseline. The PDF can wrap a path at a hyphen. In the shell, keep `/etc/nginx/sites-available/default` and `/etc/nginx/sites-enabled/default` intact. If the baseline file is missing, locate it before proceeding. If it contains no saved default link, leave that link absent.
