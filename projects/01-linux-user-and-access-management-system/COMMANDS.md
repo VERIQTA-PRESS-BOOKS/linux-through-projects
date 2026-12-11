@@ -4,7 +4,27 @@ Use this page with Chapter 3 of *Linux Through Projects*. Open the matching step
 
 ## 3.6 Step 1 · Check for name conflicts
 
-Copy both loops together at the name-check step. See the [editor option](README.md#section-36-step-1--check-for-name-conflicts) if you want to save them to a file.
+Use the Ubuntu lab terminal as your named administrator. To run the check now, paste both loops from the block below at your Bash prompt. To save the check as a script, first run `cd ~/linux-user-access-management` and choose one editor.
+
+### If you use nano
+
+1. Run `nano scripts/check-lab-names.sh`.
+2. Type `#!/usr/bin/env bash` on the first line. Press **Enter**, then paste both loops from the block below.
+3. Press **Ctrl+O**, then **Enter** to save. Press **Ctrl+X** to exit.
+
+### If you use vi
+
+1. Run `vi scripts/check-lab-names.sh`.
+2. Press **i**. Type `#!/usr/bin/env bash` on the first line. Press **Enter**, then paste both loops from the block below.
+3. Press **Esc**, type `:wq`, then press **Enter** to save and exit.
+
+### Check and run the saved script
+
+1. Run `bash -n scripts/check-lab-names.sh`. If Bash reports an error, check that you copied both complete loops.
+2. Run `bash scripts/check-lab-names.sh`. This method needs no execute permission. For direct execution instead, run `chmod u+x scripts/check-lab-names.sh`, then `./scripts/check-lab-names.sh`.
+3. Enter your lab administrator password if sudo prompts you. If the check reports a conflict or an error, resolve it using Section 3.6 before creating any accounts or groups.
+
+### Copy both loops
 
 ~~~bash
 for group in developers operations auditors; do
