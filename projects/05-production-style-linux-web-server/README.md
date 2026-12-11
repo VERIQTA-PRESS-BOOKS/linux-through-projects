@@ -52,3 +52,7 @@ Use the same client and server address for the HTTP test before removing the rul
 ### Section 25, Step 6 · Restore the packaged default link if your baseline calls for it
 
 Run the book’s conditional check from `~/production-web-server`, where the relative `evidence/` path points to your saved baseline. The PDF can wrap a path at a hyphen. In the shell, keep `/etc/nginx/sites-available/default` and `/etc/nginx/sites-enabled/default` intact. If the baseline file is missing, locate it before proceeding. If it contains no saved default link, leave that link absent.
+
+### If Nginx reports a port conflict
+
+Use the chapter’s listener check on the server to identify the process holding port 80. Compare it with your before-state. If the listener belongs to a service you did not start for this exercise, stop and inspect it before changing anything. After recovery, verify the Nginx listener and the VERIQTA response again. A successful configuration test by itself cannot show that the running service has bound the port.
