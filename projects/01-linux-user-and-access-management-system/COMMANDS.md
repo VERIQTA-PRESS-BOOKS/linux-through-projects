@@ -43,6 +43,18 @@ for user in alice bob carol david erin; do
 done
 ~~~
 
+## 3.6 Step 4 · Verify the five lab accounts
+
+After the account creation commands in Step 4, paste this entire block at the Bash prompt in your Ubuntu VM as the named lab administrator. Press Enter if the last line is still waiting. Check that each account has an identity record and the expected home directory. If an account is missing, follow Step 4 before moving on.
+
+~~~bash
+for user in alice bob carol david erin; do
+    id "$user"
+    getent passwd "$user"
+    ls -ld "/home/$user"
+done
+~~~
+
 ## 3.11 · Sudo policy line
 
 Paste this line into the file opened by the book’s `visudo` step.
