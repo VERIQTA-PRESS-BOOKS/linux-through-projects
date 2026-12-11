@@ -70,3 +70,7 @@ See [how to organize your own project repository](../../README.md#organize-your-
 - **§3.10:** Run the test and the line that prints `$?` consecutively. The number belongs to the immediately preceding command. A result of `1` is expected at the denial checkpoint. If sudo itself reports an error, resolve that first and repeat the test.
 - **§3.15:** If the denied read says “No such file or directory,” check the file from the administrator session and repeat Alice’s allowed read before trying Erin’s read again. You need both results to distinguish an access restriction from a missing test file.
 - **§3.16:** Before introducing the next failure, rerun the original read after restoring the setting. If the read still fails, return to the book’s diagnosis section and check the current group and directory mode before continuing.
+
+### §3.12 · Verify the two keys at the right places
+
+The fingerprint shown at the workstation’s first connection identifies the **server**. Compare it with the host fingerprint you recorded at the guest console. Alice’s public key is the separate `.pub` file you paste into her authorization file. If the server fingerprint differs, stop and verify the address or forwarded port. If the fingerprint matches but login fails, keep your administrator session open and check Alice’s key file, ownership, and modes from the console.
