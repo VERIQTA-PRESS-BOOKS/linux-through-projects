@@ -1,49 +1,42 @@
 # Project 03 · Automated Linux Backup & Restore System
 
-## 1. Prepare your lab
+Keep Chapter 5 of *Linux Through Projects* open. Use this page to copy the four scripts and find their matching steps. Work in the disposable Ubuntu Server lab you prepared in the chapter.
 
-Use these files with Chapter 5. Work from the project workspace in a disposable Ubuntu Server 24.04 LTS lab. Complete the chapter's source, vault and permissions checks before running backup or recovery steps. Use the administrator context specified for the step, particularly when configuring root's schedule.
+## Copy a script into your lab
 
-An archive on disk shows that a backup was written. A checksum checks whether that archive has changed. A restore into a separate directory shows whether you can recover the expected files.
+1. Choose the script for your current step from the table below. Open the file, select **Raw**, and copy from `#!/usr/bin/env bash` through the last line.
+2. In your Ubuntu lab terminal, run `cd ~/linux-backup-restore-system`. The editor examples use `scripts/backup.sh`. Use the path in the table for the restore script or verifier.
 
-## 2. Use the companion files
+### If you use nano
 
-| Book step | Download | Path in the lab workspace |
+1. Run `nano scripts/backup.sh`.
+2. Paste one complete copy. When you reach Phase 9, replace the starter’s contents with the improved script.
+3. Press **Ctrl+O**, then **Enter** to save. Press **Ctrl+X** to return to the shell.
+
+### If you use vi
+
+1. Run `vi scripts/backup.sh`. To clear the starter at Phase 9, press **Esc**, type `:%d`, and press **Enter**.
+2. Press **i**, then paste one complete copy.
+3. Press **Esc**, type **:wq**, and press **Enter** to save and return to the shell.
+
+### Check and run the saved file
+
+1. Run `bash -n scripts/backup.sh` with the path you used. If Bash reports an error, check the pasted file before continuing.
+2. Run `chmod u+x scripts/backup.sh` with the same path so the book’s `./` command can run it.
+3. Use the run command at the matching step in Chapter 5. Follow the book’s checks before moving to the next phase.
+
+## Find the file for your current step
+
+| Book step | Download | Save as |
 | --- | --- | --- |
-| Phase 8, Build Backup Script Version 1 | [Starter backup script](scripts/phase-08/backup.sh) | `scripts/backup.sh` |
-| Phase 9, Build the Production-Style Lab Script | [Improved backup script](scripts/backup.sh) | `scripts/backup.sh` |
+| Phase 8 · Build Backup Script Version 1 | [Starter backup script](scripts/phase-08/backup.sh) | `scripts/backup.sh` |
+| Phase 9 · Build the Production-Style Lab Script | [Improved backup script](scripts/backup.sh) | `scripts/backup.sh`, replacing the starter |
 | Build the Restore Script | [Restore script](scripts/restore.sh) | `scripts/restore.sh` |
 | Automated Test Script | [Backup verifier](tests/test-backup.sh) | `tests/test-backup.sh` |
 
-### Copy and prepare the file
+## Check these handoffs as you work
 
-1. On the guest named in the chapter, open a terminal and run **hostname** and **whoami**. Enter the workspace you created in the chapter:
-
-   ~~~bash
-   cd ~/linux-backup-restore-system
-   pwd
-   ~~~
-
-2. Open the download from the table and select **Raw**. Copy the script starting with **#!/usr/bin/env bash**. Open the destination in your terminal with **nano scripts/backup.sh** or **vi scripts/backup.sh**. Use the matching destination from the table for the other files.
-3. In **nano**, paste, press **Ctrl+O**, **Enter**, then **Ctrl+X**. In **vi**, press **i**, paste, then press **Esc**, type **:wq**, and press **Enter**. If replacing an earlier version, replace its contents with one complete copy.
-4. Back at the shell, check syntax and make the file executable. Repeat with the correct path for each script.
-
-   ~~~bash
-   bash -n scripts/backup.sh
-   chmod u+x scripts/backup.sh
-   ~~~
-
-   If Bash prints a syntax error, fix the saved file before continuing. Use the commands below to run the script at the right point in the chapter.
-
-### Run the backup, restore, and verification at their chapter steps
-
-1. In Phase 8, syntax-check and make **scripts/backup.sh** executable, then run **sudo ./scripts/backup.sh**. Check for a timestamped **starter-company-app_** archive. This first version does not create the checksum used by the final verifier.
-2. In Phase 9, replace that file with the improved download. Repeat the syntax and permissions checks. In Phase 11, run **sudo PROJECT_DIR="$HOME/linux-backup-restore-system" ./scripts/backup.sh** as printed. Check the new **company-app_** archive, its checksum, and **logs/backup.log**.
-3. Save and check **scripts/restore.sh** when the book introduces it. Follow the chapter to choose the actual improved archive and verify the separate recovery destination is empty before running the restore command. Compare the recovered file with the source before making any change to live data.
-4. At the automated test step, check **tests/test-backup.sh**, make it executable, and run **sudo ./tests/test-backup.sh**. Investigate any failed check before cleanup.
-
-## 3. Verify your result
-
-The two backup downloads intentionally share a lab destination. Use the starter in Phase 8, then replace it with the improved version at Phase 9. Follow the commands in the book to set permissions, choose the correct archive, and verify the restored file. Run the failure, recovery and cleanup steps only in your lab.
-
-Use the accelerated schedule in Chapter 5 to observe a backup during your session. Restore a test file and compare it with the original before switching to the daily schedule.
+- **Starter to improved backup:** The Phase 8 archive begins with `starter-company-app_`. For the later checksum, restore, and verifier steps, use an improved `company-app_` archive and its matching checksum.
+- **Manual run to scheduled run:** Use the book’s root-controlled copy under `/opt/project03-backup` for cron. Enter each job on **one line** in the crontab, even if it wraps across several lines in the PDF. In Phase 15, look for a new archive timestamp after the test schedule was saved, and check the cron log from that run. Then remove the every-minute entry and confirm the intended daily entry remains.
+- **Archive to restore:** Replace `BACKUP_NAME` with the name of the improved archive you verified. If the name you copied already ends in `.tar.gz`, use that extension once. Check that the recovery directory is empty or absent. Inspect the restored content there before copying anything back to the live lab path.
+- **Verification to cleanup:** Run the verifier at the book’s automated test step and investigate any failed check. Save the evidence you want to keep outside the lab, then use the book’s cleanup inventory. Remove only the Project 03 cron entries and verify that unrelated jobs remain.
