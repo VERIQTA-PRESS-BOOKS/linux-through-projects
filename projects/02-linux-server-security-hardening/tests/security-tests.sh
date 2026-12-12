@@ -88,13 +88,15 @@ else
     fail "Default incoming firewall policy is not deny"
 fi
 
-if systemctl is-active --quiet ssh.service || systemctl is-active --quiet ssh.socket; then
+if systemctl is-active --quiet ssh.service ||
+    systemctl is-active --quiet ssh.socket; then
     pass "SSH service or socket is active"
 else
     fail "Neither SSH service nor socket is active"
 fi
 
-UID0_COUNT=$(awk -F: '$3 == 0 {count++} END {print count+0}' /etc/passwd)
+UID0_COUNT=$(awk -F: '$3 == 0 {count++} END {print count+0}' \
+    /etc/passwd)
 
 if [[ "$UID0_COUNT" -eq 1 ]]; then
     pass "Only one UID 0 account exists"
