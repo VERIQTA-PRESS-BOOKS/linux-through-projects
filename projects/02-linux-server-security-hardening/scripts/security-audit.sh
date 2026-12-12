@@ -48,7 +48,9 @@ section "SSH EFFECTIVE SECURITY SETTINGS"
 
 if command -v sshd >/dev/null 2>&1; then
     sshd -T 2>/dev/null |
-    grep -E '^(permitrootlogin|passwordauthentication|pubkeyauthentication|maxauthtries|x11forwarding)' ||
+    grep -E \
+      -e '^(permitrootlogin|passwordauthentication)' \
+      -e '^(pubkeyauthentication|maxauthtries|x11forwarding)' ||
     true
 else
     echo "sshd not found."
