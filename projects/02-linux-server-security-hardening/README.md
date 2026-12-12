@@ -35,6 +35,7 @@ Keep Chapter 4 of *Linux Through Projects* open as you work. Use this page to co
 
 | Book step | What to open | Where to use it |
 | --- | --- | --- |
+| §4.5, Step 3 | [Record system health](commands/record-system-health.md) | Paste the complete block into Bash from your guest workspace after creating `evidence/`. |
 | §4.9 and §4.11 | [SSH configuration snippets](#ssh-configuration-snippets) | Paste into the project drop-in when the chapter opens it with `sudoedit`. |
 | §4.14 · Automating Security Baseline Checks | [Security audit script](scripts/security-audit.sh) | Save as `scripts/security-audit.sh`, then run `sudo bash scripts/security-audit.sh`. |
 | §4.19 · Build the Automated Security Test | [Security test script](tests/security-tests.sh) | Save as `tests/security-tests.sh`, then run `sudo env LC_ALL=C bash tests/security-tests.sh`. |
