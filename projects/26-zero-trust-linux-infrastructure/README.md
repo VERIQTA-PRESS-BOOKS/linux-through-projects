@@ -2,6 +2,8 @@
 
 ## 1. Prepare your lab
 
+Running your lab in AWS? Start with [Set up the seven-host lab on Amazon EC2](AWS-LAB-SETUP.md), then return to Chapter 28 for the walkthrough.
+
 Use these checks with Chapter 28 after configuring the chapter’s private laboratory and its policies.
 
 You’ll verify that the private lab allows the connections defined by the chapter’s policy and denies the ones outside it. The central verifier checks connectivity from `ADMIN01`, while the host checker reports local policy state.
